@@ -1,9 +1,10 @@
-# Azizbek — shaxsiy vizitka sayt
+# OneCoder sayti (onecoder.uz)
 
 ## Loyiha nima
-Fullstack dasturchi Azizbekning shaxsiy sayti. Maqsad — potentsial mijozlar
-(bizneslar) uni tanishi va bog'lanishi: telefon +998331801008, Telegram @azizbek_9898.
-Xizmatlar: bir sahifali saytlar, CRM va ERP tizimlar, Telegram botlar.
+OneCoder — dasturchi Azizbek yuritadigan brend. Maqsad: bizneslar xizmatlar bilan tanishib, so'rov qoldirishi.
+Aloqa: telefon +998331801008, Telegram @onecoder_admin, bot @my_work_agent_99_bot (`?start=sayt`).
+Asosiy mahsulot: Telegram kanaldan onlayn do'kon. Boshqa xizmatlar: saytlar, Telegram botlar, CRM va ERP.
+Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 
 ## Uslub
 - Barcha matnlar o'zbek tilida (lotin yozuvi). Ohang: professional, samimiy, qisqa.
@@ -19,16 +20,21 @@ Xizmatlar: bir sahifali saytlar, CRM va ERP tizimlar, Telegram botlar.
 ## Texnik chegaralar
 - Sayt faqat 3 fayl: `index.html`, `style.css`, `script.js`. Rasmlar `images/` papkasida.
   Bundan tashqari repoda faqat deploy uchun `.github/workflows/deploy.yml` bor.
-  Admin panel/backend qo'shilganda bu chegaralar alohida qayta ko'rib chiqiladi.
+  So'rov shakli alohida CRM'ga yuboradi, bu repoda backend yo'q.
 - Framework, build vositasi, npm yo'q. Faqat sof HTML, CSS va JS.
-- Tashqi resurs faqat Google Fonts.
+- Tashqi resurs faqat Google Fonts va CRM'ga so'rov (`https://crm.onecoder.uz/api/public/leads`).
+- `style.css`, `script.js` yoki belgilar o'zgarsa, `index.html`dagi `?v=` raqamini oshir: Cloudflare va brauzer eskisini bir necha soat saqlaydi.
 - Telefon ekraniga mos bo'lsin: 320px va 375px kenglikda gorizontal skroll bo'lmasin.
   Telefonda bosiladigan joylar kamida 44px.
 - Parol, token yoki API kalitlarni hech qachon faylga yozma.
 
 ## Sahifa tuzilishi
-- Bo'limlar tartibi: `#hero` → `#skills` → `#xizmatlar` → `#ishlarim` →
-  (`#fikrlar` — yashirin) → `#savollar` → `#aloqa`.
+- Bo'limlar tartibi: `#hero` → `#dokon` → `#xizmatlar` → `#ishlarim` → `#narxlar` → `#tartib` →
+  `#haqimizda` → `#skills` → (`#fikrlar` — yashirin) → `#savollar` → `#aloqa`.
+- Narx, muddat, kafolat va savol-javoblar manbasi — botning bilim bazasi (`../myAgent/bilim/`). Ikkalasi bir xil bo'lsin, yangi va'da o'ylab topma.
+- `#dokon`dagi post → mahsulot rasmi — chizilgan namuna. Haqiqiy do'konning nomi, rasmi yoki demosini egasining roziligisiz qo'yma.
+- `#aloqa`dagi shakl: xatolar maydon tagida, CRM javob bermasa matn saqlanib, Telegram va telefon ko'rsatiladi. `data-service` bor havola kerakli xizmatni tanlab qo'yadi.
+  Manba (utm yoki oldingi sayt) lidga yoziladi. Lokalda shakl `localhost:4200` dagi CRM'ga yuboradi.
 - Menyu yopishqoq (`.nav-bar`), telefonda ☰ orqali ochiladi. Yangi bo'lim
   qo'shilsa, `#nav-links` ga havola qo'sh va bo'limga `section container` klasslarini ber,
   shunda menyu sarlavhani to'sib qo'ymaydi.
@@ -39,13 +45,11 @@ Xizmatlar: bir sahifali saytlar, CRM va ERP tizimlar, Telegram botlar.
 ## Ochiq ishlar
 - **Mijozlar fikri** `index.html` da izohga olingan. Faqat haqiqiy sharhlar
   (mijoz roziligi bilan) bo'lganda qaytariladi. To'qima sharh yozma.
-- **Ishlarim** — 4 ta haqiqiy loyiha (Azizbek o'zi qilgan), havolalari bilan. Mijoz nomlari
+- **Ishlar** — 4 ta haqiqiy loyiha (Azizbek o'zi qilgan), havolalari bilan. Mijoz nomlari
   sarlavhada yozilmaydi, faqat turi.
-- **Savol-javob** javoblarida aniq narx va muddat yo'q — ularni Azizbek o'zi belgilaydi.
-
 ## Rasmlar (`images/`)
 - `hero.svg` — bosh rasm.
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — qora fonda lime "A".
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — qora fonda lime va mint romb.
 - `project-*.webp` — Ishlarim kartalaridagi sayt skrinshotlari, 800×450 (16:9), WebP.
 - `og-image.png` — havola kartasi rasmi, 1200×630 PNG (Telegram SVG'ni ko'rsatmaydi).
 - Logo, sarlavha yoki aloqa ma'lumoti o'zgarsa, favicon PNG'lari va `og-image.png`
