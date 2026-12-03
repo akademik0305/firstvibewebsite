@@ -3,35 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Azizbek — Fullstack dasturchi</title>
-  <meta name="description" content="Azizbek — fullstack dasturchi. Web saytlar, CRM va ERP tizimlar, Telegram botlar.">
+  <title>OneCoder: sayt, Telegram bot, CRM va onlayn do'kon</title>
+  <meta name="description" content="Biznesingiz uchun sayt, Telegram bot, CRM va Telegram kanaldan onlayn do'kon. Narxlar ochiq, konsultatsiya bepul, 1 yil texnik qo'llab-quvvatlash.">
   <!-- Havola kartasi (Telegram, Facebook, X va boshqalar) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Azizbek">
+  <meta property="og:site_name" content="OneCoder">
   <meta property="og:locale" content="uz_UZ">
   <meta property="og:url" content="https://onecoder.uz/">
-  <meta property="og:title" content="Azizbek — Fullstack dasturchi">
-  <meta property="og:description" content="Bir sahifali web saytlar, CRM va ERP tizimlar hamda Telegram botlar. Telegram: @azizbek_9898">
-  <meta property="og:image" content="https://onecoder.uz/images/og-image.png">
+  <meta property="og:title" content="OneCoder: sayt, Telegram bot, CRM va onlayn do'kon">
+  <meta property="og:description" content="Biznesingiz uchun sayt, Telegram bot, CRM va Telegram kanaldan onlayn do'kon. Narxlar ochiq, konsultatsiya bepul, 1 yil texnik qo'llab-quvvatlash.">
+  <meta property="og:image" content="https://onecoder.uz/images/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Azizbek — Full-Stack dasturchi. Web saytlar, CRM va ERP, Telegram botlar">
+  <meta property="og:image:alt" content="OneCoder: sayt, Telegram bot, CRM va onlayn do'kon">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://onecoder.uz/">
 
   <!-- Favicon -->
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <!-- defer'siz: tema sahifa chizilishidan oldin qo'llanadi, miltillash bo'lmaydi -->
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"OneCoder","url":"https://onecoder.uz/","image":"https://onecoder.uz/images/og-image.png",
+   "description":"Sayt, Telegram bot, CRM va Telegram kanaldan onlayn do'kon","telephone":"+998331801008","areaServed":"UZ","priceRange":"300 000 so'mdan",
+   "founder":{"@type":"Person","name":"Azizbek"},"openingHours":"Mo-Su 08:00-20:00","sameAs":["https://t.me/onecoder_admin","https://t.me/onecoder_channel"]}
+  </script>
 </head>
 <body>
   <div class="page">
@@ -40,22 +45,21 @@
     <header class="nav-bar" id="nav-bar">
      <div class="nav container">
       <a class="logo" href="#hero">
-        Azizbek
+        OneCoder
         <svg class="logo-mark" viewBox="0 0 24 12" aria-hidden="true"><path d="M6 0l6 6-6 6-6-6z"/><path d="M18 2l4 4-4 4-4-4z" opacity=".6"/></svg>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Asosiy menyu">
-        <a href="#skills">Ko'nikmalar</a>
+        <a href="#dokon">Do'kon</a>
         <a href="#xizmatlar">Xizmatlar</a>
-        <a href="#ishlarim">Ishlarim</a>
+        <a href="#ishlarim">Ishlar</a>
+        <a href="#narxlar">Narxlar</a>
+        <a href="#haqimizda">Biz haqimizda</a>
         <!-- <a href="#fikrlar">Fikrlar</a> -->
         <a href="#savollar">Savollar</a>
-        <a href="#aloqa">Aloqa</a>
         <!-- Faqat telefon menyusida ko'rinadi -->
-        <a class="btn btn-lime nav-cta" href="https://t.me/azizbek_9898" target="_blank" rel="noopener">
-          <span class="btn-ico">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.36 13.07 1.56 11.57c-1.04-.33-1.06-1.04.22-1.54L20.5 2.8c.87-.32 1.63.2 1.4 1.5z"/></svg>
-          </span>
-          Telegram'da yozish
+        <a class="btn btn-lime nav-cta" href="#aloqa">
+          <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          So'rov qoldirish
         </a>
       </nav>
       <div class="nav-right">
@@ -63,11 +67,9 @@
           <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a class="btn btn-lime" href="https://t.me/azizbek_9898" target="_blank" rel="noopener">
-          <span class="btn-ico">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.36 13.07 1.56 11.57c-1.04-.33-1.06-1.04.22-1.54L20.5 2.8c.87-.32 1.63.2 1.4 1.5z"/></svg>
-          </span>
-          Telegram'da yozish
+        <a class="btn btn-lime" href="#aloqa">
+          <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          So'rov qoldirish
         </a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nav-links">
           <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -84,7 +86,7 @@
 
         <aside class="socials" aria-label="Ijtimoiy tarmoqlar">
           <span class="socials-line"></span>
-          <a href="https://t.me/azizbek_9898" target="_blank" rel="noopener" aria-label="Telegram">
+          <a href="https://t.me/onecoder_admin" target="_blank" rel="noopener" aria-label="Telegram">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.36 13.07 1.56 11.57c-1.04-.33-1.06-1.04.22-1.54L20.5 2.8c.87-.32 1.63.2 1.4 1.5z"/></svg>
           </a>
           <a href="tel:+998331801008" aria-label="Telefon">
@@ -94,26 +96,24 @@
 
         <div class="hero-content">
           <h1 class="hero-title">
-            <span class="hl">Full-Stack</span> Dasturchi<br>
-            <span class="hl">Ishonchli</span> Web Tizimlar
+            Sayt, <span class="hl">bot</span> va CRM<br>
+            <span class="hl">biznesingiz</span> uchun
           </h1>
 
           <div class="hero-bottom">
             <div>
               <p class="about">
-                Frontend bo'yicha <strong>3 yildan ortiq</strong> va backend bo'yicha <strong>1 yillik</strong> tajribaga egaman.
-                Bir sahifali web saytlar, CRM va ERP tizimlar hamda Telegram botlar yarataman.
+                OneCoder Telegram kanalingizni onlayn do'konga aylantiradi, sayt, bot va CRM tizimlar yaratadi.
+                <strong>Konsultatsiya bepul</strong>, topshirilgan ishga <strong>1 yil</strong> texnik qo'llab-quvvatlash beriladi.
               </p>
               <div class="hero-actions">
-                <a class="btn btn-outline" href="#aloqa">
-                  <span class="btn-ico">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
-                  </span>
-                  Bog'lanish
+                <a class="btn btn-lime" href="#aloqa">
+                  <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                  So'rov qoldirish
                 </a>
                 <span class="or">yoki</span>
                 <a class="link-arrow" href="#ishlarim">
-                  Ishlarimni ko'rish
+                  Ishlarni ko'rish
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
                 </a>
               </div>
@@ -126,59 +126,40 @@
         </div>
       </section>
 
-      <!-- KO'NIKMALAR -->
-      <section id="skills" class="container">
-        <div class="skills-panel">
-          <div class="skills-head">
-            <div>
-              <span class="pill">Ko'nikmalar</span>
-              <h2 class="title">Texnik ko'nikmalarim<br>ro'yxati</h2>
-            </div>
-            <div class="skills-side">
-              <p>Tez ishlaydigan, xavfsiz va uzoq muddat qo'llab-quvvatlash oson bo'lgan zamonaviy texnologiyalar bilan ishlayman.</p>
-              <div class="arrows">
-                <button class="arrow" id="skills-prev" type="button" aria-label="Oldingi">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                </button>
-                <button class="arrow" id="skills-next" type="button" aria-label="Keyingi">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-            </div>
+      <!-- KANAL -> DO'KON (asosiy mahsulot) -->
+      <section id="dokon" class="section container">
+        <div class="shop-panel">
+          <div>
+            <span class="pill">Telegram kanal uchun</span>
+            <h2 class="title">Kanalingizdan<br>onlayn do'kon</h2>
+            <p class="lead">Siz odatdagidek kanalga post yozasiz. Sayt uni o'zi o'qiydi va narxi, rasmi, xususiyatlari bilan mahsulot sahifasiga aylantiradi.</p>
+            <ul class="checks">
+              <li>Eski postlar arxivdan ko'chiriladi</li>
+              <li>Xaridor narx, model va xususiyat bo'yicha qidiradi</li>
+              <li>Buyurtma to'g'ridan-to'g'ri Telegram'ingizga keladi</li>
+              <li>Narx, rasm va matnni admin panelda o'zgartirasiz</li>
+            </ul>
+            <a class="btn btn-lime" href="#aloqa" data-service="dokon">
+              <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              Do'konim uchun so'rash
+            </a>
           </div>
-
-          <!-- Texnologiyalar ro'yxatini o'zingiz ishlatadiganlariga moslang -->
-          <div class="skills-track" id="skills-track">
-            <article class="skill-card">
-              <span class="num">01</span>
-              <h3>Frontend</h3>
-              <p>Tez yuklanadigan, har qanday ekranga moslashgan interfeyslar.</p>
-              <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">02</span>
-              <h3>Backend</h3>
-              <p>Ishonchli server qismi, API va biznes mantiq.</p>
-              <ul class="chips"><li>Node.js</li><li>Express</li><li>Python</li><li>REST API</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">03</span>
-              <h3>Ma'lumotlar bazasi</h3>
-              <p>Ma'lumotlarni to'g'ri saqlash va tez ishlov berish.</p>
-              <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">04</span>
-              <h3>Telegram botlar</h3>
-              <p>Buyurtma, xabarnoma va avtomatlashtirish botlari.</p>
-              <ul class="chips"><li>Aiogram</li><li>Telegraf</li><li>Webhook</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">05</span>
-              <h3>Vositalar</h3>
-              <p>Loyihani boshqarish, joylash va qo'llab-quvvatlash.</p>
-              <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>Nginx</li></ul>
-            </article>
+          <!-- Chizma: haqiqiy do'kon emas, jarayonni ko'rsatadi -->
+          <div class="flow" role="img" aria-label="Namuna: kanaldagi post saytda mahsulot kartasiga aylanadi">
+            <div class="post" aria-hidden="true">
+              <span class="post-name">Sizning kanalingiz</span>
+              <span class="post-photo"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="12" y="4" width="40" height="27" rx="3"/><path d="M4 39h56l-5-8H9z"/></svg></span>
+              <span class="post-text">Noutbuk, Core i5<br>16 GB / 512 GB SSD<br>Narxi: 5 200 000 so'm</span>
+            </div>
+            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="product" aria-hidden="true">
+              <span class="post-photo"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="12" y="4" width="40" height="27" rx="3"/><path d="M4 39h56l-5-8H9z"/></svg></span>
+              <strong>Noutbuk, Core i5</strong>
+              <span class="tags"><i>16 GB</i><i>512 GB SSD</i></span>
+              <span class="price">5 200 000 so'm</span>
+              <span class="buy">Savatga</span>
+            </div>
+            <span class="flow-note">Namuna</span>
           </div>
         </div>
       </section>
@@ -187,29 +168,29 @@
       <section id="xizmatlar" class="section container">
         <div class="section-head">
           <span class="pill">Xizmatlar</span>
-          <h2 class="title">Nimalar <span class="hl">qila olaman</span></h2>
+          <h2 class="title">Nimalar <span class="hl">qilamiz</span></h2>
         </div>
         <div class="grid">
           <article class="card service">
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             </div>
-            <h3>Bir sahifali web saytlar</h3>
-            <p>Biznesingiz uchun tez yuklanadigan, telefonga moslashgan zamonaviy landing va vizitka saytlar.</p>
+            <h3>Saytlar</h3>
+            <p>Landing, vizitka, kompaniya sayti va internet-do'kon. Telefonga moslashgan, matn va rasmlarni admin panelda o'zingiz o'zgartirasiz.</p>
           </article>
           <article class="card service">
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
             </div>
             <h3>CRM va ERP tizimlar</h3>
-            <p>Mijozlar, buyurtmalar va ichki jarayonlarni bitta joyda boshqarish uchun qulay tizimlar.</p>
+            <p>Mijozlar, buyurtmalar, ombor va hisobotlar bitta joyda. Excel yoki Google Sheets'dagi ma'lumotlar ko'chiriladi.</p>
           </article>
           <article class="card service">
             <div class="icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01"/></svg>
             </div>
             <h3>Telegram botlar</h3>
-            <p>Buyurtma qabul qilish, xabar yuborish va ishni avtomatlashtiradigan Telegram botlar.</p>
+            <p>Buyurtma va navbat qabul qiladigan, mijozga kechayu kunduz javob beradigan botlar. Sayt yoki CRM'ga ulanadi, Click va Payme qo'shiladi.</p>
           </article>
         </div>
       </section>
@@ -217,8 +198,8 @@
       <!-- ISHLARIM -->
       <section id="ishlarim" class="section container">
         <div class="section-head">
-          <span class="pill">Ishlarim</span>
-          <h2 class="title">So'nggi <span class="hl">ishlarim</span></h2>
+          <span class="pill">Ishlar</span>
+          <h2 class="title">So'nggi <span class="hl">ishlar</span></h2>
         </div>
         <div class="grid grid-2">
           <!-- Skrinshotlar: images/project-*.webp, 800×450 (16:9) -->
@@ -273,6 +254,110 @@
         </div>
       </section>
 
+      <!-- NARXLAR: manba — bot bilim bazasi (myAgent/bilim/narxlar.md), ikkalasi bir xil bo'lsin -->
+      <section id="narxlar" class="section container">
+        <div class="section-head">
+          <span class="pill">Narxlar</span>
+          <h2 class="title">Boshlang'ich <span class="hl">narxlar</span></h2>
+          <p class="lead">Aniq narx vazifani ko'rib chiqqach, ish boshlanishidan oldin aytiladi.</p>
+        </div>
+        <ul class="prices">
+          <li><a href="#aloqa" data-service="bot"><span>Telegram bot</span><strong>300 000 so'mdan</strong></a></li>
+          <li><a href="#aloqa" data-service="sayt"><span>Sayt</span><strong>500 000 so'mdan</strong></a></li>
+          <li><a href="#aloqa" data-service="sayt"><span>Admin panel</span><strong>1 000 000 so'mdan</strong></a></li>
+          <li><a href="#aloqa" data-service="crm"><span>CRM</span><strong>2 000 000 so'mdan</strong></a></li>
+          <li><a href="#aloqa" data-service="erp"><span>ERP va avtomatlashtirish</span><strong>5 000 000 so'mdan</strong></a></li>
+          <li><a href="#aloqa" data-service="dokon"><span>Telegram kanaldan onlayn do'kon</span><strong>kanalga qarab</strong></a></li>
+        </ul>
+        <p class="price-note">Domen, hosting va HTTPS sozlash 150 000 so'mdan (domen va hosting to'lovi alohida). To'lov: 30% oldindan, 70% ish topshirilganda. Ikkinchi buyurtmaga 5%, uchinchisidan boshlab 10% chegirma.</p>
+      </section>
+
+      <!-- ISH TARTIBI -->
+      <section id="tartib" class="section container">
+        <div class="section-head">
+          <span class="pill">Ish tartibi</span>
+          <h2 class="title">Qanday <span class="hl">ishlaymiz</span></h2>
+        </div>
+        <ol class="steps">
+          <li><h3>So'rov va suhbat</h3><p>Vazifangizni yozasiz, bepul konsultatsiyada nima kerakligini birga aniqlaymiz.</p></li>
+          <li><h3>Narx va muddat</h3><p>Ikkalasi ish boshlanishidan oldin kelishiladi. 30% oldindan to'lanadi.</p></li>
+          <li><h3>Ish jarayoni</h3><p>Odatda 3 kundan 1 haftagacha. Oraliq natijani ko'rib, fikringizni aytib borasiz.</p></li>
+          <li><h3>Topshirish va kafolat</h3><p>Qolgan 70% ish tayyor bo'lganda. Keyin 1 yil texnik qo'llab-quvvatlash bepul.</p></li>
+        </ol>
+      </section>
+
+      <!-- BIZ HAQIMIZDA: faqat haqiqiy ma'lumot -->
+      <section id="haqimizda" class="section container">
+        <div class="section-head about-head">
+          <div>
+            <span class="pill">Biz haqimizda</span>
+            <h2 class="title">Kim <span class="hl">ishlaydi</span></h2>
+          </div>
+          <div class="about-text">
+            <p>OneCoder'ni dasturchi Azizbek yuritadi. Suhbatdan tortib topshirishgacha bitta odam bilan gaplashasiz: vazifani kimga tushuntirsangiz, uni o'sha odam bajaradi.</p>
+            <p>Azizbek 3 yildan beri dasturlash bilan shug'ullanadi. Ishlari orasida zavod, mehmonxona, investitsiya portali va Germaniyadagi notijorat tashkilot saytlari bor.</p>
+            <p>Ish onlayn olib boriladi, Telegram orqali doimiy aloqada bo'lamiz. Kerak bo'lsa, dam olish kunlari uchrashish mumkin.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KO'NIKMALAR -->
+      <section id="skills" class="container">
+        <div class="skills-panel">
+          <div class="skills-head">
+            <div>
+              <span class="pill">Texnologiyalar</span>
+              <h2 class="title">Nimalar bilan<br>ishlaymiz</h2>
+            </div>
+            <div class="skills-side">
+              <p>Loyiha tez ishlashi, xavfsiz bo'lishi va keyin ham oson yangilanishi uchun tanlangan vositalar.</p>
+              <div class="arrows">
+                <button class="arrow" id="skills-prev" type="button" aria-label="Oldingi">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                </button>
+                <button class="arrow" id="skills-next" type="button" aria-label="Keyingi">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texnologiyalar ro'yxatini o'zingiz ishlatadiganlariga moslang -->
+          <div class="skills-track" id="skills-track">
+            <article class="skill-card">
+              <span class="num">01</span>
+              <h3>Frontend</h3>
+              <p>Tez yuklanadigan, har qanday ekranga moslashgan interfeyslar.</p>
+              <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li></ul>
+            </article>
+            <article class="skill-card">
+              <span class="num">02</span>
+              <h3>Backend</h3>
+              <p>Ishonchli server qismi, API va biznes mantiq.</p>
+              <ul class="chips"><li>Node.js</li><li>Express</li><li>Python</li><li>REST API</li></ul>
+            </article>
+            <article class="skill-card">
+              <span class="num">03</span>
+              <h3>Ma'lumotlar bazasi</h3>
+              <p>Ma'lumotlarni to'g'ri saqlash va tez ishlov berish.</p>
+              <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul>
+            </article>
+            <article class="skill-card">
+              <span class="num">04</span>
+              <h3>Telegram botlar</h3>
+              <p>Buyurtma, xabarnoma va avtomatlashtirish botlari.</p>
+              <ul class="chips"><li>Aiogram</li><li>Telegraf</li><li>Webhook</li></ul>
+            </article>
+            <article class="skill-card">
+              <span class="num">05</span>
+              <h3>Vositalar</h3>
+              <p>Loyihani boshqarish, joylash va qo'llab-quvvatlash.</p>
+              <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>Nginx</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- MIJOZLAR FIKRI — vaqtincha yashirilgan.
            Haqiqiy sharhlar (mijoz roziligi bilan) yozilgach, shu izohni va pastdagi
            "FIKRLAR OXIRI" izohini olib tashlang. Menyudagi "Fikrlar" havolasini ham qaytaring.
@@ -307,54 +392,98 @@
           <span class="pill">Savollar</span>
           <h2 class="title">Ko'p beriladigan <span class="hl">savollar</span></h2>
         </div>
-        <!-- Javoblarni o'z ish shartlaringizga moslang -->
+        <!-- Javoblar manbasi: myAgent/bilim/savol-javob.md -->
         <div class="faq">
           <details class="faq-item">
-            <summary>Sayt yoki bot narxi qancha turadi?</summary>
-            <p>Narx loyiha hajmi va kerakli imkoniyatlarga bog'liq. Vazifani gaplashib olgach, aniq narxni ish boshlanishidan oldin aytaman.</p>
-          </details>
-          <details class="faq-item">
             <summary>Ish qancha vaqt oladi?</summary>
-            <p>Muddat loyihaning murakkabligiga qarab belgilanadi. Ishni boshlashdan oldin aniq muddatni birga kelishib olamiz.</p>
+            <p>O'rtacha 3 kundan 1 haftagacha, loyiha hajmiga qarab. Aniq muddat ish boshlanishidan oldin kelishiladi va shu muddat ichida loyiha test rejimida ko'rsatiladi.</p>
           </details>
           <details class="faq-item">
-            <summary>Ishni qanday boshlaymiz?</summary>
-            <p>Telefon yoki Telegram orqali yozasiz va vazifani muhokama qilamiz. Reja va narxni kelishib olgach, ishni boshlayman.</p>
+            <summary>Sayt tayyor bo'lgach, matnlarni o'zim o'zgartira olamanmi?</summary>
+            <p>Ha, buning uchun admin panel qilib beriladi: matn, rasm va narxlarni dasturchisiz almashtirasiz.</p>
           </details>
           <details class="faq-item">
-            <summary>Ishdan keyin yordam berasizmi?</summary>
-            <p>Ha, ish topshirilgandan keyin ham savollaringizga javob beraman va kerak bo'lsa o'zgartirish kiritaman. Shartlarini oldindan kelishib olamiz.</p>
+            <summary>1 yillik qo'llab-quvvatlashga nimalar kiradi?</summary>
+            <p>Xatolarni tuzatish, matn, rasm, narx yoki kontaktlarni almashtirish kabi kichik o'zgarishlar bepul. Yangi bo'lim yoki funksiya kerak bo'lsa, narxi alohida kelishiladi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Domen va hostingni kim sozlaydi?</summary>
+            <p>Domen, hosting va HTTPS sozlab beriladi. Domen va hosting uchun to'lov sizning hisobingizdan, shunda ular sizniki bo'lib qoladi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mobil ilova ham qilasizmi?</summary>
+            <p>Hozircha yo'q. Uning o'rniga telefonga moslashgan sayt yoki Telegram bot taklif qilamiz.</p>
           </details>
         </div>
       </section>
 
-      <!-- ALOQA -->
+      <!-- ALOQA: so'rov shakli. Yuborilgani CRM'ga tushadi (onecoder-crm, POST /api/public/leads) -->
       <section id="aloqa" class="section container">
         <div class="contact-panel">
-          <span class="pill pill-dark">Aloqa</span>
-          <h2 class="title">Keling, birga<br>ishlaymiz</h2>
-          <div class="actions">
-            <a class="btn btn-dark" href="tel:+998331801008">
-              <span class="btn-ico">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
-              </span>
-              Qo'ng'iroq qilish
-            </a>
-            <a class="btn btn-outline-dark" href="https://t.me/azizbek_9898" target="_blank" rel="noopener">
-              <span class="btn-ico">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.36 13.07 1.56 11.57c-1.04-.33-1.06-1.04.22-1.54L20.5 2.8c.87-.32 1.63.2 1.4 1.5z"/></svg>
-              </span>
-              Telegram
-            </a>
+          <div class="contact-info">
+            <span class="pill pill-dark">Aloqa</span>
+            <h2 class="title">Vazifangizni<br>yozing</h2>
+            <p class="contact-lead">Nima kerakligini bir-ikki gapda yozsangiz yetadi. Azizbek har kuni 08:00 dan 20:00 gacha javob beradi.</p>
+            <ul class="contact-list">
+              <li><a href="tel:+998331801008"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg><span>+998 33 180 10 08</span></a></li>
+              <li><a href="https://t.me/onecoder_admin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L6.36 13.07 1.56 11.57c-1.04-.33-1.06-1.04.22-1.54L20.5 2.8c.87-.32 1.63.2 1.4 1.5z"/></svg><span>@onecoder_admin</span></a></li>
+              <li><a href="https://t.me/my_work_agent_99_bot?start=sayt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01"/></svg><span>Bot: kechasi ham javob beradi</span></a></li>
+            </ul>
           </div>
-          <p class="cta-note">Savolingiz bormi — yozing, javob beraman</p>
-          <p class="contact-line">+998 33 180 10 08 · @azizbek_9898</p>
+
+          <form class="lead-form" id="lead-form" action="https://crm.onecoder.uz/api/public/leads" method="post" novalidate>
+            <div class="field">
+              <label for="f-name">Ismingiz</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-name">
+              <p class="field-error" id="e-name"></p>
+            </div>
+            <div class="field">
+              <label for="f-contact">Telefon yoki Telegram</label>
+              <input id="f-contact" name="contact" type="text" maxlength="100" placeholder="90 123 45 67 yoki @username" autocapitalize="none" required aria-describedby="e-contact">
+              <p class="field-error" id="e-contact"></p>
+            </div>
+            <div class="field">
+              <label for="f-service">Nima kerak</label>
+              <select id="f-service" name="service">
+                <option value="">Hali aniq emas</option>
+                <option value="dokon">Telegram kanaldan onlayn do'kon</option>
+                <option value="sayt">Sayt</option>
+                <option value="bot">Telegram bot</option>
+                <option value="crm">CRM</option>
+                <option value="erp">ERP va avtomatlashtirish</option>
+                <option value="boshqa">Boshqa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-message">Vazifa <span class="optional">ixtiyoriy</span></label>
+              <textarea id="f-message" name="message" rows="3" maxlength="2000" aria-describedby="e-message"></textarea>
+              <p class="field-error" id="e-message"></p>
+            </div>
+            <!-- Odam ko'rmaydigan maydon: to'ldirilsa — spam bot -->
+            <div class="trap" aria-hidden="true"><label>Sayt <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <div class="field">
+              <label class="consent"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><span>Ma'lumotlarim so'rovimga javob berish uchun saqlanishiga roziman</span></label>
+              <p class="field-error" id="e-consent"></p>
+            </div>
+            <button class="btn btn-dark btn-submit" type="submit"><span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="btn-label">So'rovni yuborish</span></button>
+            <p class="form-fail" id="form-fail" role="alert" hidden></p>
+            <details class="privacy">
+              <summary>Ma'lumotlar qanday saqlanadi?</summary>
+              <p>Ismingiz, aloqa ma'lumotingiz, so'rov matni va saytga qayerdan kelganingiz OneCoder'ning o'z serverida saqlanadi. Ular faqat siz bilan bog'lanish uchun ishlatiladi va reklama uchun boshqalarga berilmaydi. O'chirishni istasangiz, @onecoder_admin'ga yozing.</p>
+            </details>
+            <noscript><p class="form-fail">Shakl ishlashi uchun JavaScript kerak. Telefon yoki Telegram orqali yozishingiz mumkin.</p></noscript>
+          </form>
+          <div class="form-done" id="form-done" tabindex="-1" hidden>
+            <h3>So'rovingiz keldi</h3>
+            <p>Azizbek siz bilan <span id="done-contact"></span> orqali bog'lanadi. Ish vaqti har kuni 08:00 dan 20:00 gacha.</p>
+            <button class="btn btn-outline-dark btn-plain" type="button" id="form-again">Yana so'rov yuborish</button>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="footer container">
-      <span>© <span id="year">2026</span> Azizbek. Barcha huquqlar himoyalangan.</span>
+      <span>© <span id="year">2026</span> OneCoder. Barcha huquqlar himoyalangan.</span>
       <a href="#hero">Yuqoriga ↑</a>
     </footer>
   </div>
