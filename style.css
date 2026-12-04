@@ -153,7 +153,7 @@ img { max-width: 100%; }
 .prices a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 20px 22px; border-radius: 18px; text-decoration: none; transition: background-color 0.2s ease; }
 .prices a:hover { background: var(--soft); }
 .prices span { font-size: 18px; color: var(--muted); }
-.prices strong { font-size: 24px; font-weight: 500; letter-spacing: -0.03em; text-align: right; }
+.prices strong { white-space: nowrap; font-size: 24px; font-weight: 500; letter-spacing: -0.03em; text-align: right; }
 .price-note { color: var(--muted); line-height: 1.6; margin: 20px 0 0 22px; max-width: 760px; }
 
 /* ===== ISH TARTIBI ===== */
@@ -297,6 +297,9 @@ img { max-width: 100%; }
   .lead-form, .form-done { padding: 22px 18px; margin: 0 -6px -16px; border-radius: 24px; }
 }
 @media (max-width: 359px) {
+  .prices a { gap: 10px; padding: 14px 10px; }
+  .prices span { font-size: 14px; }
+  .prices strong { font-size: 16px; }
   .nav { gap: 8px; }
   .nav-right { gap: 4px; }
   .logo { font-size: 18px; gap: 8px; }
