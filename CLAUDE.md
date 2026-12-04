@@ -8,9 +8,10 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 
 ## Uslub
 - Barcha matnlar o'zbek tilida (lotin yozuvi). Ohang: professional, samimiy, qisqa.
-- Ranglar: lime `#c8f031`, mint `#7ee8c5`, qora `#0a0a0a`, oq. Ular `style.css` ichidagi `:root` o'zgaruvchilarida.
-- Shriftlar: sarlavhalarga Unbounded, oddiy matnga Inter (Google Fonts).
-- Dizayn manbasi: qalin sarlavha, bitta so'z qora fonda ajratiladi, lime tugmalar.
+- Dizayn CRM paneli (`../sotuv-crm/frontend`) bilan bir xil: och kulrang fon, yumaloq oq kartalar, qora tugma. Biri o'zgarsa, ikkinchisini ham moslashtir.
+- Ranglar `style.css` boshidagi `:root` va `.blue/.pink/.amber/.green` da. Gradient faqat karta, belgi va faol menyuda, tugmalar qora.
+- Shrift: Onest (300–600). Sarlavhaning ikkinchi qismi yupqa va kulrang (`.hl`).
+- Oldingi lime dizayn (Unbounded, qora va lime) saqlangan: `dizayn-lime` branch, `lime-2026-12-04` tegi.
 - Light va dark tema doim ikkalasi ham ishlashi kerak.
 - Oddiylik: ortiqcha bezak qo'shma.
 - Animatsiya faqat yengil: 0.5 soniyadan qisqa, 16px dan ko'p siljimaydi,
@@ -48,8 +49,7 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 - **Ishlar** — 4 ta haqiqiy loyiha (Azizbek o'zi qilgan), havolalari bilan. Mijoz nomlari
   sarlavhada yozilmaydi, faqat turi.
 ## Rasmlar (`images/`)
-- `hero.svg` — bosh rasm.
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — qora fonda lime va mint romb.
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — gradientli uch chiziq, CRM bilan bir xil belgi.
 - `project-*.webp` — Ishlarim kartalaridagi sayt skrinshotlari, 800×450 (16:9), WebP.
 - `og-image.png` — havola kartasi rasmi, 1200×630 PNG (Telegram SVG'ni ko'rsatmaydi).
 - Logo, sarlavha yoki aloqa ma'lumoti o'zgarsa, favicon PNG'lari va `og-image.png`
