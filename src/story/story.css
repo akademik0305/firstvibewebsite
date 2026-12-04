@@ -1,4 +1,4 @@
-.story { position: relative; height: 560vh; margin-top: -80px; }
+.story { position: relative; height: 460vh; margin-top: -80px; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage::before { content: ""; position: absolute; inset: -10%; background: radial-gradient(38% 46% at 78% 30%, rgba(255, 147, 220, 0.34), transparent 70%), radial-gradient(36% 46% at 96% 78%, rgba(69, 205, 251, 0.34), transparent 70%), radial-gradient(34% 40% at 56% 92%, rgba(255, 191, 122, 0.32), transparent 70%); }
 :root[data-theme="dark"] .stage::before { opacity: 0.55; }
@@ -39,9 +39,12 @@
 
 .story.flat { height: auto; }
 .story.flat .stage { height: auto; min-height: 100svh; }
+.story.flat .step { position: static; opacity: 1; visibility: visible; transform: none; padding-top: 110px; padding-bottom: 30px; }
+.story.flat .step > * { pointer-events: auto; }
+.story.flat .tag3d { display: none; }
 
 @media (max-width: 820px) {
-  .story { height: 500vh; margin-top: -72px; }
+  .story { height: 420vh; margin-top: -72px; }
   .step { justify-content: flex-start; padding-top: 92px; }
   .step .hero-title { font-size: clamp(36px, 10.5vw, 46px); margin-bottom: 10px; }
   .step .about { font-size: 16px; line-height: 1.5; }
@@ -52,6 +55,7 @@
   .tag3d::before { width: 18px; }
   .tag3d b { left: 22px; top: -13px; padding: 3px 8px; }
   .step[data-step="shop"] .hero-actions { margin: auto 0 28px; }
+  .long-name .step[data-step="shop"] .title { font-size: 26px; }
 }
 @media (max-width: 820px) and (max-height: 719px) {
   .step[data-step="shop"] .about { display: none; }

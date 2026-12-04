@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <!-- defer'siz: tema sahifa chizilishidan oldin qo'llanadi, miltillash bo'lmaydi -->
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"OneCoder","url":"https://onecoder.uz/","image":"https://onecoder.uz/images/og-image.png",
    "description":"Sayt, Telegram bot, CRM va Telegram kanaldan onlayn do'kon","telephone":"+998331801008","areaServed":"UZ","priceRange":"300 000 so'mdan",
@@ -105,7 +105,7 @@
                 <button type="button" data-sample="telefon">Telefon</button>
                 <button type="button" data-sample="quloqchin">Quloqchin</button>
                 <button type="button" data-sample="kiyim">Kiyim</button>
-                <button type="button" data-sample="boshqa">Sovg'a</button>
+                <button type="button" data-sample="divan">Mebel</button>
               </div>
             </div>
 
@@ -116,7 +116,7 @@
 
             <div class="step container" data-step="shop">
               <h2 class="title"><b data-shop style="font-weight:500">Sizning do'koningiz</b> <span>ochildi.</span></h2>
-              <p class="about">Har bir post alohida mahsulot sahifasi bo'ladi. Xaridor qidiradi, solishtiradi va buyurtma beradi.</p>
+              <p class="about">Har bir post alohida mahsulot sahifasi bo'ladi. Qo'shni mahsulotlar va narxlar namuna uchun.</p>
               <div class="hero-actions"><a class="btn btn-dark" href="#aloqa" data-service="dokon">Do'konim uchun so'rash</a></div>
             </div>
           </div>
@@ -128,35 +128,17 @@
         <div class="shop-panel">
           <div>
             <span class="pill">Telegram kanal uchun</span>
-            <h2 class="title">Kanalingizdan<br>onlayn do'kon</h2>
-            <p class="lead">Siz odatdagidek kanalga post yozasiz. Sayt uni o'zi o'qiydi va narxi, rasmi, xususiyatlari bilan mahsulot sahifasiga aylantiradi.</p>
-            <ul class="checks">
-              <li>Eski postlar arxivdan ko'chiriladi</li>
-              <li>Xaridor narx, model va xususiyat bo'yicha qidiradi</li>
-              <li>Buyurtma to'g'ridan-to'g'ri Telegram'ingizga keladi</li>
-              <li>Narx, rasm va matnni admin panelda o'zgartirasiz</li>
-            </ul>
+            <h2 class="title">Do'kon ichida<br><span class="hl">nimalar bor</span></h2>
             <a class="btn btn-dark" href="#aloqa" data-service="dokon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Do'konim uchun so'rash
             </a>
           </div>
-          <!-- Chizma: haqiqiy do'kon emas, jarayonni ko'rsatadi -->
-          <div class="flow" role="img" aria-label="Namuna: kanaldagi post saytda mahsulot kartasiga aylanadi">
-            <div class="post" aria-hidden="true">
-              <span class="post-name">Sizning kanalingiz</span>
-              <span class="post-photo"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="12" y="4" width="40" height="27" rx="3"/><path d="M4 39h56l-5-8H9z"/></svg></span>
-              <span class="post-text">Noutbuk, Core i5<br>16 GB / 512 GB SSD<br>Narxi: 5 200 000 so'm</span>
-            </div>
-            <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            <div class="product" aria-hidden="true">
-              <span class="post-photo"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><rect x="12" y="4" width="40" height="27" rx="3"/><path d="M4 39h56l-5-8H9z"/></svg></span>
-              <strong>Noutbuk, Core i5</strong>
-              <span class="tags"><i>16 GB</i><i>512 GB SSD</i></span>
-              <span class="price">5 200 000 so'm</span>
-              <span class="buy">Savatga</span>
-            </div>
-            <span class="flow-note">Namuna</span>
-          </div>
+          <ul class="checks">
+            <li>Eski postlar arxivdan ko'chiriladi</li>
+            <li>Xaridor narx, model va xususiyat bo'yicha qidiradi</li>
+            <li>Buyurtma to'g'ridan-to'g'ri Telegram'ingizga keladi</li>
+            <li>Narx, rasm va matnni admin panelda o'zgartirasiz</li>
+          </ul>
         </div>
       </section>
 
@@ -197,7 +179,7 @@
           <span class="pill">Ishlar</span>
           <h2 class="title">So'nggi <span class="hl">ishlar</span></h2>
         </div>
-        <div class="grid grid-2">
+        <div class="grid grid-2 works">
           <!-- Skrinshotlar: images/project-*.webp, 800×450 (16:9) -->
           <article class="card project">
             <div class="project-cover project-shot"><img src="images/project-zavod.webp" alt="Temir-beton zavodi sayti — bosh sahifa" width="800" height="450" loading="lazy" decoding="async"></div>
@@ -297,63 +279,6 @@
         </div>
       </section>
 
-      <!-- KO'NIKMALAR -->
-      <section id="skills" class="container">
-        <div class="skills-panel">
-          <div class="skills-head">
-            <div>
-              <span class="pill">Texnologiyalar</span>
-              <h2 class="title">Nimalar bilan<br>ishlaymiz</h2>
-            </div>
-            <div class="skills-side">
-              <p>Loyiha tez ishlashi, xavfsiz bo'lishi va keyin ham oson yangilanishi uchun tanlangan vositalar.</p>
-              <div class="arrows">
-                <button class="arrow" id="skills-prev" type="button" aria-label="Oldingi">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                </button>
-                <button class="arrow" id="skills-next" type="button" aria-label="Keyingi">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Texnologiyalar ro'yxatini o'zingiz ishlatadiganlariga moslang -->
-          <div class="skills-track" id="skills-track">
-            <article class="skill-card">
-              <span class="num">01</span>
-              <h3>Frontend</h3>
-              <p>Tez yuklanadigan, har qanday ekranga moslashgan interfeyslar.</p>
-              <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">02</span>
-              <h3>Backend</h3>
-              <p>Ishonchli server qismi, API va biznes mantiq.</p>
-              <ul class="chips"><li>Node.js</li><li>Express</li><li>Python</li><li>REST API</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">03</span>
-              <h3>Ma'lumotlar bazasi</h3>
-              <p>Ma'lumotlarni to'g'ri saqlash va tez ishlov berish.</p>
-              <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">04</span>
-              <h3>Telegram botlar</h3>
-              <p>Buyurtma, xabarnoma va avtomatlashtirish botlari.</p>
-              <ul class="chips"><li>Aiogram</li><li>Telegraf</li><li>Webhook</li></ul>
-            </article>
-            <article class="skill-card">
-              <span class="num">05</span>
-              <h3>Vositalar</h3>
-              <p>Loyihani boshqarish, joylash va qo'llab-quvvatlash.</p>
-              <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>Nginx</li></ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <!-- MIJOZLAR FIKRI — vaqtincha yashirilgan.
            Haqiqiy sharhlar (mijoz roziligi bilan) yozilgach, shu izohni va pastdagi
            "FIKRLAR OXIRI" izohini olib tashlang. Menyudagi "Fikrlar" havolasini ham qaytaring.
@@ -409,6 +334,10 @@
           <details class="faq-item">
             <summary>Mobil ilova ham qilasizmi?</summary>
             <p>Hozircha yo'q. Uning o'rniga telefonga moslashgan sayt yoki Telegram bot taklif qilamiz.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qaysi texnologiyalar bilan ishlaysiz?</summary>
+            <p>Saytlar: HTML, CSS, JavaScript, TypeScript, React. Server: Node.js, Express, Python. Ma'lumotlar bazasi: PostgreSQL, MySQL, MongoDB. Botlar: Aiogram, Telegraf. Joylash: Docker, Linux, Nginx.</p>
           </details>
         </div>
       </section>

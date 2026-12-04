@@ -47,7 +47,6 @@ img { max-width: 100%; }
 .page { overflow-x: clip; }
 .container { max-width: var(--max); margin: 0 auto; padding-left: 32px; padding-right: 32px; }
 .section { padding-top: 112px; scroll-margin-top: -20px; }
-#skills { padding-top: 24px; }
 
 .title, h1 { font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
 .title { font-size: clamp(32px, 4.4vw, 52px); }
@@ -121,26 +120,12 @@ img { max-width: 100%; }
 .tile-wide strong { max-width: 11em; }
 
 /* ===== KANAL -> DO'KON ===== */
-.shop-panel { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; background: var(--card); border-radius: 36px; box-shadow: var(--shadow); padding: 56px; }
+.shop-panel { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: center; background: var(--card); border-radius: 36px; box-shadow: var(--shadow); padding: 56px; }
 .shop-panel .btn { margin-top: 34px; }
-.checks { display: grid; gap: 12px; margin-top: 26px; }
-.checks li { position: relative; padding-left: 34px; }
-.checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 7px; background: linear-gradient(90deg, #c4f1ff, #45cdfb); }
-.checks li::after { content: ""; position: absolute; left: 7.5px; top: 6px; width: 5px; height: 9px; border: solid #111317; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.flow { position: relative; display: grid; grid-template-columns: 1fr 44px 1fr; gap: 12px; align-items: center; padding: 28px 24px 52px; border-radius: var(--r); background: repeating-linear-gradient(135deg, var(--hatch) 0 4px, transparent 4px 10px); }
-.post, .product { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 22px; background: var(--card); box-shadow: 0 10px 30px rgba(17, 19, 23, 0.1); font-size: 14px; line-height: 1.45; }
-.post-name { font-size: 13px; font-weight: 600; color: #2f86c9; }
-.post-photo { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 14px; color: #111317; background: linear-gradient(135deg, #c4f1ff, #45cdfb); }
-.product .post-photo { background: linear-gradient(135deg, #ffd0ee, #ff79cf); }
-.post-photo svg { width: 46%; }
-.product strong { font-weight: 500; font-size: 15px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags i { font-style: normal; font-size: 12px; padding: 3px 9px; border-radius: 8px; background: var(--soft); }
-.price { font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
-.buy { text-align: center; font-weight: 500; padding: 9px; border-radius: 12px; background: var(--btn); color: var(--btn-text); }
-.flow-arrow { width: 44px; height: 44px; border-radius: 15px; display: grid; place-items: center; background: var(--btn); color: var(--btn-text); }
-.flow-arrow svg { width: 20px; height: 20px; }
-.flow-note { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--muted); }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.checks li { position: relative; padding: 58px 20px 20px; border-radius: 22px; background: var(--bg); line-height: 1.45; }
+.checks li::before { content: ""; position: absolute; left: 20px; top: 20px; width: 26px; height: 26px; border-radius: 9px; background: linear-gradient(90deg, #c4f1ff, #45cdfb); }
+.checks li::after { content: ""; position: absolute; left: 30px; top: 25px; width: 5px; height: 11px; border: solid #111317; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 
 /* ===== KARTALAR ===== */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -184,26 +169,6 @@ img { max-width: 100%; }
 /* ===== BIZ HAQIMIZDA ===== */
 .about-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; margin-bottom: 48px; }
 .about-text { display: grid; gap: 16px; font-size: 18px; line-height: 1.65; max-width: 640px; }
-
-/* ===== TEXNOLOGIYALAR ===== */
-.skills-panel { background: var(--card); border-radius: 36px; box-shadow: var(--shadow); padding: 44px; }
-.skills-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 32px; }
-.skills-head .title { font-size: clamp(26px, 3vw, 36px); }
-.skills-side { max-width: 420px; text-align: right; }
-.skills-side p { color: var(--muted); margin-bottom: 16px; }
-.arrows { display: inline-flex; gap: 8px; }
-.arrow { width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 16px; background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
-.arrow svg { width: 20px; height: 20px; }
-.arrow:hover:not(:disabled) { background: var(--btn); color: var(--btn-text); }
-.arrow:disabled { opacity: 0.4; cursor: default; }
-.skills-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-.skills-track::-webkit-scrollbar { display: none; }
-.skill-card { scroll-snap-align: start; display: flex; flex-direction: column; min-height: 220px; padding: 24px; border-radius: 22px; background: var(--bg); }
-.num { display: none; }
-.skill-card h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 8px; }
-.skill-card p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.chips li { font-size: 14px; padding: 5px 11px; border-radius: 10px; background: var(--card); }
 
 /* ===== FIKRLAR (yashirin) ===== */
 .review { padding: 28px; display: flex; flex-direction: column; }
@@ -288,10 +253,8 @@ img { max-width: 100%; }
   .hero, .shop-panel, .contact-panel, .about-head { grid-template-columns: 1fr; }
   .hero { gap: 44px; padding-top: 32px; }
   .shop-panel, .contact-panel { padding: 40px; gap: 40px; }
-  .about-head { gap: 4px; }
-  .flow { max-width: 560px; }
+  .about-head { gap: 20px; }
   .grid, .steps { grid-template-columns: repeat(2, 1fr); }
-  .skills-track { grid-auto-columns: calc((100% - 16px) / 2); }
 }
 @media (max-width: 640px) {
   .container { padding-left: 16px; padding-right: 16px; }
@@ -306,23 +269,27 @@ img { max-width: 100%; }
   .tile { min-height: 190px; padding: 14px; gap: 28px; border-radius: 24px; }
   .tile-text strong { font-size: 27px; }
   .grid, .steps { grid-template-columns: 1fr; gap: 14px; }
-  .service { min-height: 260px; }
-  .steps li { padding: 20px; }
-  .shop-panel, .contact-panel, .skills-panel { padding: 28px 18px; border-radius: var(--r); }
+  .service { min-height: 0; padding: 16px 18px 20px; }
+  .service h3 { margin-top: 18px; }
+  .checks { gap: 10px; }
+  .checks li { padding: 52px 14px 16px; font-size: 15px; }
+  .checks li::before { left: 14px; top: 16px; }
+  .checks li::after { left: 24px; top: 21px; }
+  /* Ishlar: yonga suriladigan qator, keyingi karta chetidan ko'rinib turadi */
+  .works { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; margin: 0 -16px; padding: 4px 16px 20px; scrollbar-width: none; }
+  .works::-webkit-scrollbar { display: none; }
+  .works .project { flex: 0 0 84%; scroll-snap-align: start; }
+  .steps li { display: grid; grid-template-columns: 44px 1fr; padding: 18px; }
+  .steps li::before { font-size: 38px; grid-row: span 2; }
+  .steps h3 { margin: 4px 0 6px; }
+  .steps .pay { display: none; }
+  .shop-panel, .contact-panel { padding: 28px 18px; border-radius: var(--r); }
   .shop-panel .btn, .btn-submit { width: 100%; }
-  .flow { grid-template-columns: 1fr 34px 1fr; gap: 6px; padding: 14px 12px 44px; margin: 0 -6px; border-radius: 22px; }
-  .flow-arrow { width: 34px; height: 34px; border-radius: 12px; }
-  .flow-note { bottom: 12px; }
-  .post, .product { padding: 9px; font-size: 13px; border-radius: 18px; }
-  .price { font-size: 15px; }
   .prices { padding: 6px; }
   .prices a { padding: 16px 14px; gap: 14px; }
   .prices span { font-size: 16px; }
   .prices strong { font-size: 18px; }
   .price-note { margin-left: 14px; }
-  .skills-head { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .skills-side { text-align: left; }
-  .skills-track { grid-auto-columns: 86%; gap: 12px; }
   .faq-item summary { padding: 14px 14px 14px 20px; font-size: 17px; }
   .faq-item p { padding: 0 20px 20px; }
   .lead-form, .form-done { padding: 22px 18px; margin: 0 -6px -16px; border-radius: 24px; }
@@ -343,7 +310,7 @@ img { max-width: 100%; }
   @starting-style { .field select:open::picker(select) { opacity: 0; translate: 0 -6px; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  html, .skills-track { scroll-behavior: auto; }
+  html { scroll-behavior: auto; }
   *, ::before, ::after { transition: none !important; }
   .btn:hover, .card:hover { transform: none; }
 }

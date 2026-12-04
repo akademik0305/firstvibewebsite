@@ -52,7 +52,7 @@
         });
       }, { rootMargin: '0px 0px -8% 0px' });
 
-      document.querySelectorAll('.section-head, .shop-panel, .skills-panel, .grid > *, .prices, .steps > *, .faq-item, .contact-panel').forEach(function (el) {
+      document.querySelectorAll('.section-head, .shop-panel, .grid > *, .prices, .steps > *, .faq-item, .contact-panel').forEach(function (el) {
         // Bir qatordagi kartalar ketma-ket chiqadi
         if (el.matches('.grid > *, .steps > *, .faq-item')) {
           var i = Array.prototype.indexOf.call(el.parentNode.children, el);
@@ -62,26 +62,6 @@
         io.observe(el);
       });
     }
-
-    // Ko'nikmalar slayderi (strelkalar)
-    var track = document.getElementById('skills-track');
-    var prev = document.getElementById('skills-prev');
-    var next = document.getElementById('skills-next');
-
-    function step() {
-      var card = track.querySelector('.skill-card');
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return card.offsetWidth + gap;
-    }
-    function updateArrows() {
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-    }
-    prev.addEventListener('click', function () { track.scrollBy({ left: -step() }); });
-    next.addEventListener('click', function () { track.scrollBy({ left: step() }); });
-    track.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
-    updateArrows();
 
     setupLeadForm();
 

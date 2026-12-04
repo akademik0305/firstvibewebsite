@@ -5,31 +5,45 @@ const story = document.getElementById('story');
 let canvas = document.getElementById('story-canvas');
 const form = document.getElementById('story-form');
 const steps = [...story.querySelectorAll('[data-step]')];
-const DEFAULT = { shop: "Sizning do'koningiz", product: KINDS.noutbuk.sample, price: KINDS.noutbuk.price };
+const DEFAULT = { shop: "Sizning do'koningiz", product: KINDS.noutbuk.items[0][0] };
+const val = (n) => form.elements[n].value.trim();
 
 const digits = (s) => s.replace(/\D/g, '').slice(0, 12).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 function read() {
-  const v = (n) => form.elements[n].value.trim();
-  const product = v('product') || DEFAULT.product;
-  const k = KINDS[kindOf(product)];
-  return { shop: v('shop') || DEFAULT.shop, product, price: digits(v('price')) || k.price };
+  const product = val('product') || DEFAULT.product;
+  return { shop: val('shop') || DEFAULT.shop, product, price: digits(val('price')) || KINDS[kindOf(product)].items[0][1] };
 }
 
 // ---------- Skroll ----------
 // Orqa fondagi tabda oyna o'lchami 0 bo'lishi mumkin: nolga bo'linmasin
 const progress = () => Math.min(1, Math.max(0, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
-const RANGE = { hero: [-1, 0.13], split: [0.27, 0.56], shop: [0.76, 2] };
+// Sahnalar orasida matn yo'qolib qolmasin: biri tugagan joyda keyingisi boshlanadi
+const FROM = { hero: -1, split: 0.14, shop: 0.6 };
 function showSteps(p) {
-  for (const el of steps) {
-    const [a, b] = RANGE[el.dataset.step];
-    el.classList.toggle('on', p >= a && p <= b);
-  }
+  const now = steps.findLast((el) => p >= FROM[el.dataset.step]);
+  for (const el of steps) el.classList.toggle('on', el === now);
 }
 
 const names = () => {
   const d = read();
   story.querySelectorAll('[data-shop]').forEach((e) => (e.textContent = d.shop));
+  story.classList.toggle('long-name', d.shop.length > 19);
+  form.elements.price.placeholder = d.price; // namuna narx mahsulotga mos
 };
+
+// Yozilganlar so'rov shakliga ham o'tadi. Mijoz u yerda o'zi yozgan bo'lsa, tegilmaydi.
+const message = document.getElementById('f-message');
+let filled = '';
+function fillRequest() {
+  if (message.value && message.value !== filled) return;
+  const parts = [["Do'kon", val('shop')], ['Mahsulot', val('product')], ['Narxi', val('price') && `${digits(val('price'))} so'm`]];
+  message.value = filled = parts.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+}
+form.addEventListener('input', (e) => {
+  if (e.target.name === 'price') e.target.value = digits(e.target.value);
+  names();
+  fillRequest();
+});
 names();
 showSteps(progress());
 
@@ -74,7 +88,7 @@ async function start() {
     if (Math.abs(target - p) < 0.0004) p = target;
     scene.frameAt(p, calm ? 0 : (now - began) / 1000);
     showSteps(p);
-    document.body.classList.toggle('in-story', p < 1);
+    document.body.classList.toggle('in-story', story.getBoundingClientRect().bottom > 120);
     stats.p = p;
   }
   // Ko'rinmasa — chizilmaydi (batareya)
@@ -108,9 +122,7 @@ async function start() {
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => scene.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
 
   let timer;
-  form.addEventListener('input', (e) => {
-    if (e.target.name === 'price') e.target.value = digits(e.target.value);
-    names();
+  form.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => scene.setData(read()), 60);
   });
@@ -120,14 +132,15 @@ async function start() {
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   document.activeElement?.blur();
+  if (!webgl) return story.querySelector('[data-step="shop"]').scrollIntoView();
   const top = story.offsetTop + (story.offsetHeight - innerHeight) * 0.42;
   scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
 });
 story.querySelectorAll('[data-sample]').forEach((b) =>
   b.addEventListener('click', () => {
     const k = KINDS[b.dataset.sample];
-    form.elements.product.value = k.sample;
-    form.elements.price.value = k.price;
+    form.elements.product.value = k.items[0][0];
+    form.elements.price.value = k.items[0][1];
     form.dispatchEvent(new Event('input', { bubbles: true }));
   }),
 );

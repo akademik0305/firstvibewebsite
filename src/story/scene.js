@@ -4,7 +4,7 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { fitText, font, Paper, pill, slab, white } from './shapes.js';
-import { KINDS, kindOf } from './kinds.js';
+import { KINDS, kindOf, neighbours, tagsOf } from './kinds.js';
 import { product } from './products.js';
 
 // ---------- Yordamchilar ----------
@@ -28,7 +28,27 @@ function place(obj, a, b, t, lift = 0) {
 
 const INK = '#111317', MUTED = '#666b76';
 const CARD = { w: 2.3, h: 3.0, gap: 0.28 };
-const SHOP_FILL = [['kiyim', 1], ['telefon', 0], ['quloqchin', 0], ['noutbuk', 0], ['boshqa', 0], ['telefon', 1], ['noutbuk', 0], ['quloqchin', 1]];
+
+/** Belgidagi bosh harf. Chrome 1px dan kichik shriftda yolg'iz "V" ni chizmaydi, shuning uchun katta yozib kichraytiriladi */
+function letter(c, shop, size, x, y) {
+  c.save();
+  c.translate(x, y);
+  c.scale(0.01, 0.01);
+  c.font = font(size * 100, 600);
+  c.fillText([...shop.trim()][0]?.toUpperCase() ?? 'D', 0, 0);
+  c.restore();
+}
+
+function drawTags(c, tags, x, y, h) {
+  c.font = font(0.135, 500);
+  for (const t of tags) {
+    const tw = c.measureText(t).width + 0.2;
+    pill(c, x, y, tw, h, 0.09, '#efeff1');
+    c.fillStyle = INK;
+    c.fillText(t, x + 0.1, y + h / 2 + 0.005);
+    x += tw + 0.07;
+  }
+}
 
 export async function createScene(canvas) {
   await Promise.all([300, 400, 500, 600].map((w) => document.fonts.load(`${w} 20px Onest`)));
@@ -93,8 +113,7 @@ export async function createScene(canvas) {
       pill(c, 0.2, 0.46, 0.48, 0.48, 0.24, a);
       c.fillStyle = '#fff';
       c.textAlign = 'center';
-      c.font = font(0.24, 600);
-      c.fillText(d.shop.trim().charAt(0).toUpperCase() || 'D', 0.44, 0.71);
+      letter(c, d.shop, 0.24, 0.44, 0.71);
       c.textAlign = 'left';
       c.fillStyle = INK;
       c.fillText(fitText(c, d.shop, w - 1.0, 0.19, 600), 0.8, 0.61);
@@ -164,8 +183,8 @@ export async function createScene(canvas) {
     const k = KINDS[kind];
     layers.photo.draw((c, w, h) => {
       const g = c.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, k.from);
-      g.addColorStop(1, k.to);
+      g.addColorStop(0, k.color[0]);
+      g.addColorStop(1, k.color[1]);
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
       const s = c.createRadialGradient(w / 2, h * 0.86, 0.02, w / 2, h * 0.86, 0.75);
@@ -183,15 +202,7 @@ export async function createScene(canvas) {
       c.fillText(fitText(c, d.product, w - 0.08, 0.215, 600), 0.04, h / 2);
     });
     layers.tags.draw((c, w, h) => {
-      let x = 0.02;
-      c.font = font(0.135, 500);
-      for (const t of k.tags) {
-        const tw = c.measureText(t).width + 0.2;
-        pill(c, x, 0.02, tw, h - 0.04, 0.09, '#efeff1');
-        c.fillStyle = INK;
-        c.fillText(t, x + 0.1, h / 2 + 0.005);
-        x += tw + 0.07;
-      }
+      drawTags(c, tagsOf(d.product, kind), 0.02, 0.02, h - 0.04);
     });
     layers.price.draw((c, w, h) => {
       c.fillStyle = INK;
@@ -237,8 +248,7 @@ export async function createScene(canvas) {
       pill(c, 0.12, h / 2 - 0.3, 0.6, 0.6, 0.2, a);
       c.fillStyle = '#fff';
       c.textAlign = 'center';
-      c.font = font(0.3, 600);
-      c.fillText(d.shop.trim().charAt(0).toUpperCase() || 'D', 0.42, h / 2 + 0.01);
+      letter(c, d.shop, 0.3, 0.42, h / 2 + 0.01);
       c.textAlign = 'left';
       c.fillStyle = INK;
       const search = small ? 0 : 3.1;
@@ -278,36 +288,50 @@ export async function createScene(canvas) {
   baseFace.mesh.position.z = 0.033;
   node.base.add(baseFace.mesh);
 
-  // Qolgan kataklar: yozuvlari chiziqcha bilan ko'rsatilgan boshqa postlar
+  // Qo'shni kartalar: mijoz sohasiga mos namuna mahsulotlar
   const others = [];
   const cardMat = white();
   for (let i = 0, n = 0; i < cols * rows; i++) {
     if (i === HERO) continue;
-    const [k, alt] = SHOP_FILL[n++ % SHOP_FILL.length];
-    const g = new Group();
-    const face = new Paper(CARD.w - 0.02, CARD.h - 0.02, { r: 0.19, scale: 90, transparent: false }).draw((c, w, h) => {
-      c.fillStyle = '#fff';
-      c.fillRect(0, 0, w, h);
-      const gr = c.createLinearGradient(0.12, 0.12, w, 1.6);
-      gr.addColorStop(0, KINDS[k].from);
-      gr.addColorStop(1, KINDS[k].to);
-      pill(c, 0.12, 0.12, w - 0.24, 1.5, 0.15, gr);
-      pill(c, 0.14, 1.78, 1.5 - alt * 0.35, 0.14, 0.05, '#cfd2da');
-      pill(c, 0.14, 2.04, 0.6, 0.17, 0.06, '#eeeef1');
-      pill(c, 0.8, 2.04, 0.5, 0.17, 0.06, '#eeeef1');
-      pill(c, 0.14, 2.32, 1.1 + alt * 0.2, 0.18, 0.06, '#9aa0ac');
-      pill(c, 0.12, h - 0.46, w - 0.24, 0.34, 0.11, '#efeff1');
-    });
+    n++;
+    const g = new Group(), t = new Group();
+    const face = new Paper(CARD.w - 0.02, CARD.h - 0.02, { r: 0.19, scale: small ? 150 : 130, transparent: false });
     face.mesh.position.z = 0.034;
-    g.add(cardShadow());
-    const t = product(k);
     t.position.set(0, 0.61, 0.7); // noutbuk ekrani orqaga egilgan: karta ichiga kirmasin
     t.scale.setScalar(0.86);
-    g.add(slab(CARD.w, CARD.h, 0.2, 0.06, cardMat, 0.02), face.mesh, t);
+    g.add(cardShadow(), slab(CARD.w, CARD.h, 0.2, 0.06, cardMat, 0.02), face.mesh, t);
     shop.add(g);
     const s = slot(i);
     const a = (i * 2.4) % 6.28;
-    others.push({ g, t, to: [...s, 0, 0, 0, 1], from: [s[0] * 1.7 + Math.cos(a) * 3, s[1] * 1.6 + Math.sin(a) * 3.5, 7 + (i % 3) * 2, Math.sin(a) * 1.6, Math.cos(a) * 2.2, a * 0.4, 0.5], at: 0.02 * n });
+    others.push({ g, t, face, to: [...s, 0, 0, 0, 1], from: [s[0] * 1.7 + Math.cos(a) * 3, s[1] * 1.6 + Math.sin(a) * 3.5, 7 + (i % 3) * 2, Math.sin(a) * 1.6, Math.cos(a) * 2.2, a * 0.4, 0.5], at: 0.02 * n });
+  }
+  function fillShop() {
+    const list = neighbours(kind, others.length);
+    others.forEach(({ t, face }, i) => {
+      const [k, n] = list[i % list.length];
+      const [name, price, tags] = KINDS[k].items[n];
+      t.clear();
+      t.add(product(k));
+      face.draw((c, w, h) => {
+        c.fillStyle = '#fff';
+        c.fillRect(0, 0, w, h);
+        const gr = c.createLinearGradient(0.12, 0.12, w, 1.6);
+        gr.addColorStop(0, KINDS[k].color[0]);
+        gr.addColorStop(1, KINDS[k].color[1]);
+        pill(c, 0.12, 0.12, w - 0.24, 1.5, 0.15, gr);
+        c.fillStyle = INK;
+        c.fillText(fitText(c, name, w - 0.3, 0.2, 600), 0.15, 1.82);
+        drawTags(c, tags, 0.13, 1.98, 0.23);
+        c.fillStyle = INK;
+        c.fillText(fitText(c, `${price} so'm`, w - 0.3, 0.25, 600), 0.15, 2.39);
+        pill(c, 0.12, h - 0.42, w - 0.24, 0.35, 0.12, '#efeff1');
+        c.fillStyle = INK;
+        c.textAlign = 'center';
+        c.font = font(0.155, 500);
+        c.fillText('Savatga', w / 2, h - 0.24);
+        c.textAlign = 'left';
+      });
+    });
   }
 
   // Do'kon tayyor bo'lgach keladigan birinchi buyurtma (keyingi sahna shundan boshlanadi)
@@ -398,7 +422,7 @@ export async function createScene(canvas) {
   function frameAt(p, time) {
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
-    const lift = ease(seg(p, 0.1, 0.32)); // postning telefondan chiqishi
+    const lift = ease(seg(p, 0.04, 0.3)); // postning telefondan chiqishi
     const open = ease(seg(p, 0.22, 0.42)) * (1 - ease(seg(p, 0.6, 0.74))); // qatlamlar ajralgan
     const land = ease(seg(p, 0.58, 0.78)); // do'konga qo'nish
     const build = seg(p, 0.6, 0.96);
@@ -464,7 +488,7 @@ export async function createScene(canvas) {
 
     // qolgan kartalar
     for (const c of others) {
-      const t = seg(build, 0.12 + c.at, 0.62 + c.at);
+      const t = seg(build, 0.04 + c.at, 0.5 + c.at);
       place(c.g, c.from, c.to, t >= 1 ? 1 : out(t), 0);
       c.g.visible = t > 0;
       c.t.rotation.set(0.26, -0.4 + Math.sin(time * 0.6 + c.at * 40) * 0.35 + (1 - out(t)) * 7, 0);
@@ -527,6 +551,7 @@ export async function createScene(canvas) {
         kind = k;
         toy.clear();
         toy.add(product(k));
+        fillShop();
       }
       if (!data || data.shop !== d.shop) {
         drawScreen(d);

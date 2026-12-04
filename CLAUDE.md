@@ -31,9 +31,9 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 
 ## Sahifa tuzilishi
 - Bo'limlar tartibi: `#hero` → `#dokon` → `#xizmatlar` → `#ishlarim` → `#narxlar` → `#tartib` →
-  `#haqimizda` → `#skills` → (`#fikrlar` — yashirin) → `#savollar` → `#aloqa`.
+  `#haqimizda` → (`#fikrlar` — yashirin) → `#savollar` → `#aloqa`.
 - Narx, muddat, kafolat va savol-javoblar manbasi — botning bilim bazasi (`../myAgent/bilim/`). Ikkalasi bir xil bo'lsin, yangi va'da o'ylab topma.
-- `#dokon`dagi post → mahsulot rasmi — chizilgan namuna. Haqiqiy do'konning nomi, rasmi yoki demosini egasining roziligisiz qo'yma.
+- Hikoyadagi (`src/story`) mahsulotlar — kodda yasalgan namuna, turlari `kinds.js` da. Tanilmagan mahsulot oddiy quti bo'lib chiqadi. Haqiqiy do'konning nomi, rasmi yoki demosini egasining roziligisiz qo'yma.
 - `#aloqa`dagi shakl: xatolar maydon tagida, CRM javob bermasa matn saqlanib, Telegram va telefon ko'rsatiladi. `data-service` bor havola kerakli xizmatni tanlab qo'yadi.
   Manba (utm yoki oldingi sayt) lidga yoziladi. Lokalda shakl `localhost:4200` dagi CRM'ga yuboradi.
 - Menyu yopishqoq (`.nav-bar`), telefonda ☰ orqali ochiladi. Yangi bo'lim
