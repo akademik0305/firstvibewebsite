@@ -4,6 +4,7 @@ import { isRu, t } from './lang.js';
 
 const story = document.getElementById('story');
 let canvas = document.getElementById('story-canvas');
+const stage = story.querySelector('.stage');
 const form = document.getElementById('story-form');
 const steps = [...story.querySelectorAll('[data-step]')];
 const DEFAULT = { shop: t("Sizning do'koningiz"), product: KINDS.noutbuk.items[0][0] };
@@ -17,7 +18,7 @@ function read() {
 
 // ---------- Skroll ----------
 // Orqa fondagi tabda oyna o'lchami 0 bo'lishi mumkin: nolga bo'linmasin
-const progress = () => 2 * Math.min(1, Math.max(0, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
+const progress = () => 2 * Math.min(1, Math.max(0, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - stage.offsetHeight)));
 // Sahnalar orasida matn yo'qolib qolmasin: biri tugagan joyda keyingisi boshlanadi
 // Hikoya vaqti 0..2: 1 gacha post do'konga aylanadi, keyin buyurtma, CRM va so'rov
 const FROM = { hero: -1, split: 0.14, shop: 0.6, order: 1.04, crm: 1.41, you: 1.86 };
@@ -64,6 +65,18 @@ const webgl = (() => {
 if (!webgl) story.classList.add('flat');
 else start();
 
+/** Har qadamda sarlavha bilan tugma orasidagi bo'sh joy (px): telefonda 3D shu joyni to'liq egallaydi */
+function areas() {
+  const out = {};
+  for (const el of steps) {
+    const of = (sel) => [...el.querySelectorAll(sel)].filter((x) => x.offsetHeight);
+    const top = Math.max(0, ...of(':scope > h1, :scope > h2, :scope > .about').map((x) => x.offsetTop + x.offsetHeight));
+    const bottom = Math.min(el.offsetHeight - 10, ...of(':scope > .try, :scope > .hero-actions, :scope > .skip').map((x) => x.offsetTop));
+    out[el.dataset.step] = [top, bottom];
+  }
+  return out;
+}
+
 /** Kirill harflari alohida shrift fayli: canvas ularni o'zi yuklamaydi */
 function loadFont() {
   const s = val('shop') + val('product');
@@ -77,7 +90,7 @@ async function start() {
   let scene;
   async function build() {
     await loadFont();
-    const next = await createScene(canvas);
+    const next = await createScene(canvas, areas);
     story.querySelectorAll('[data-label]').forEach((el) => (next.labels[el.dataset.label] = el));
     next.setData(read());
     await next.warm();
@@ -152,6 +165,7 @@ async function start() {
     clearTimeout(timer);
     timer = setTimeout(async () => {
       await loadFont();
+      if (scene.small) scene.resize(); // uzun nom sarlavhani ikki qatorga tushirishi mumkin
       scene.setData(read());
     }, 60);
   });
@@ -162,7 +176,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   document.activeElement?.blur();
   if (!webgl) return story.querySelector('[data-step="shop"]').scrollIntoView();
-  const top = story.offsetTop + (story.offsetHeight - innerHeight) * 0.21;
+  const top = story.offsetTop + (story.offsetHeight - stage.offsetHeight) * 0.21;
   scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
 });
 story.querySelectorAll('[data-sample]').forEach((b) =>

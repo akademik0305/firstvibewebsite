@@ -242,7 +242,7 @@ export function createFinale({ world, phone, small, shadow }) {
   // tepa qator: do'kon nomi va bugungi savdo
   const BARW = small ? 5.1 : BW - 0.4;
   const title = new Paper(BARW, BAR - 0.2, { scale: 150 });
-  title.mesh.position.set(0, BH / 2 - BAR / 2 + 0.02, 0.05);
+  bar.position.set(0, BH / 2 - BAR / 2 + 0.02, 0.05);
   bar.add(title.mesh);
   let shown = '';
   function drawBar(d, value, up) {
@@ -407,7 +407,12 @@ export function createFinale({ world, phone, small, shadow }) {
       const where = step[0] + step[1] + step[2];
       const [bx, by, bz, , ry, , bs] = pose.board;
       // telefonda to'rt ustun sig'maydi: taxta kartaning orqasidan suriladi
-      const pan = small ? -mix(colX(0.42), colX(2.58), where / 3) * bs : 0;
+      let pan = 0;
+      if (small) {
+        const off = Math.max(0, pose.W / 2 - (COL.w / 2 + 0.1) * bs);
+        pan = -colX(where) * bs + mix(-off, off, where / 3);
+        bar.scale.setScalar(Math.min(1, (pose.W * 0.95) / (BARW * bs)));
+      }
       board.position.set(bx + (1 - come) * (small ? 0 : 4), mix(by - 11, by, come) - leave * 12, mix(-9, bz, come) - leave * 5);
       board.rotation.set((1 - come) * 0.9 + pointer.y * 0.04 + leave * 0.5, ry + pointer.x * 0.07, 0);
       board.scale.setScalar(bs);

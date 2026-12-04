@@ -52,7 +52,7 @@ function drawTags(c, tags, x, y, h) {
   }
 }
 
-export async function createScene(canvas) {
+export async function createScene(canvas, areas) {
   await Promise.all([300, 400, 500, 600].map((w) => document.fonts.load(`${w} 20px Onest`)));
 
   const small = matchMedia('(max-width: 820px)').matches;
@@ -178,6 +178,8 @@ export async function createScene(canvas) {
     button: { post: [0, -1.22, -0.01, 0.001], open: [0.48, -1.95, 2.3, 0.001], card: [0, -1.265, 0.06, 1] },
     toy: { post: [0, 0.6, 0.72, 0.92], open: [0.22, 0.95, 0.8, 1.7], card: [0, 0.61, 0.7, 0.86] },
   };
+
+  if (small) for (const l of Object.values(L)) l.open[1] = l.open[1] * 1.32 + 0.1;
 
   let data = null;
   let kind = '';
@@ -405,22 +407,32 @@ export async function createScene(canvas) {
     camera.userData.z = Math.max(small ? 19 : 17.5, need / (tan * aspect));
     camera.updateProjectionMatrix();
     const H = camera.userData.z * tan; // ko'rinadigan balandlik
-    // Telefonda do'kon matn va tugma orasidagi bo'sh joyga sig'adi
-    const top = h < 720 ? 205 : 275, bottom = 108;
-    const fit = Math.min(0.88, (((h - top - bottom) / h) * H) / SH);
-    const mid = H / 2 - ((top + (h - top - bottom) / 2) / h) * H;
-    pose = small
-      ? { phone: [0, -H / 2 + 1.55, 0, -0.12, -0.28, 0.04, 0.86], phoneOut: [-3.4, -H / 2 - 5, -5, -0.4, 0.9, 0.2, 0.8], open: [-0.3, -1.1, 0.6, 0.2, -0.66, 0.05, 0.98], shop: [0, mid, 0, 0, 0, 0, fit], shopIn: [0, -H, -9, 0.9, 0.2, 0, 0.6] }
-      : { phone: [4.35, -0.35, 0, -0.1, -0.46, 0.07, 1.13], phoneOut: [9.5, -2.5, -9, -0.2, -1.3, 0.2, 1], open: [3.1, 0.3, 1.2, 0.2, -0.72, 0.05, 1.22], shop: [3.15, -0.25, 0, 0, -0.13, 0, 0.83], shopIn: [6, -11, -11, 1.0, -0.6, 0.1, 0.7] };
-    // Ikkinchi yarim: telefonda matndan pastdagi bo'sh joy o'rtasiga
-    const free = h - (h < 720 ? 215 : 255) - 24, freeMid = H / 2 - ((h - 24 - free / 2) / h) * H, room = (free / h) * H;
-    pose.shopOut = small ? [0, mid + 2, -22, 0.3, 0.5, 0, 0.5] : [9, 3, -22, 0.2, -1.1, 0.1, 0.6];
-    pose.phoneLow = small ? [0, -H - 2, 2, 0.5, 0.5, 0, 0.8] : [3.4, -11, 2, 0.5, 0.9, 0.1, 1];
-    pose.phoneChat = small ? [0, freeMid, 0, -0.06, -0.2, 0.02, Math.min(0.98, room / 6.6)] : [3.6, -0.3, 0, -0.06, -0.4, 0.05, 1.2];
-    pose.phoneGone = small ? [-5, freeMid - 3, -8, 0, 1.4, 0.2, 0.7] : [-3, -9, -8, 0.3, 1.2, 0.3, 0.9];
-    finale.setPose(small
-      ? { board: [0, freeMid, 0, 0, 0, 0, Math.min(0.98, room / finale.BH)], req: [0, freeMid + (h < 720 ? 0.5 : 0.2), 0.8, 0, -0.16, 0.02, Math.min(0.98, (room - 1.6) / 4.9)], logo: [1.5, freeMid + 1.9, -3.5, 0, -0.4, 0, 0.85] }
-      : { board: [3.15, -0.25, 0, 0, -0.13, 0, 0.86], req: [4.1, -0.2, 0.8, -0.04, -0.32, 0.04, 1.18], logo: [1.7, 1.75, -2.4, 0, -0.1, 0, 1.15] });
+    const desk = {
+      phone: [4.35, -0.35, 0, -0.1, -0.46, 0.07, 1.13], phoneOut: [9.5, -2.5, -9, -0.2, -1.3, 0.2, 1], open: [3.1, 0.3, 1.2, 0.2, -0.72, 0.05, 1.22],
+      shop: [3.15, -0.25, 0, 0, -0.13, 0, 0.83], shopIn: [6, -11, -11, 1.0, -0.6, 0.1, 0.7], shopOut: [9, 3, -22, 0.2, -1.1, 0.1, 0.6],
+      phoneLow: [3.4, -11, 2, 0.5, 0.9, 0.1, 1], phoneChat: [3.6, -0.3, 0, -0.06, -0.4, 0.05, 1.2], phoneGone: [-3, -9, -8, 0.3, 1.2, 0.3, 0.9],
+      board: [3.15, -0.25, 0, 0, -0.13, 0, 0.86], req: [4.1, -0.2, 0.8, -0.04, -0.32, 0.04, 1.18], logo: [1.7, 1.75, -2.4, 0, -0.1, 0, 1.15],
+    };
+    pose = small ? phonePose(H, H * aspect, h) : desk;
+    finale.setPose(pose);
+  }
+  /** Telefon: har sahna sarlavha va tugma orasidagi joyni bo'yiga ham, eniga ham to'ldiradi. H, W — ko'rinadigan bo'y va en, h — px */
+  function phonePose(H, W, h) {
+    const a = areas(), px = H / h;
+    const room = (step) => {
+      const [top, bottom] = a[step];
+      return { top: H / 2 - top * px, mid: H / 2 - ((top + bottom) / 2) * px, size: (bottom - top) * px };
+    };
+    const hero = room('hero'), split = room('split'), sale = room('shop'), order = room('order'), crm = room('crm'), you = room('you');
+    const ph = Math.min((W * 0.74) / 3.14, (hero.size * 1.22) / 6.5); // pasti formaning orqasiga kirishi mumkin: post baribir ko'rinadi
+    const op = Math.min(W / 4.5, split.size / 6.2), sh = Math.min((W * 0.97) / SW, (sale.size - 0.55) / SH);
+    const ch = Math.min((W * 0.8) / 3.14, (order.size - 0.2) / 6.6), bo = Math.min((W * 0.5) / 2.39, (crm.size - 0.2) / finale.BH), rq = Math.min((W * 0.88) / 4.1, (you.size - 1.5) / 4.7);
+    return {
+      phone: [0, hero.top - 3.4 * ph, 0, -0.1, -0.24, 0.035, ph], phoneOut: [-W, -H, -5, -0.4, 0.9, 0.2, 0.8], open: [-0.62 * op, split.mid + 0.35 * op, 0.4, 0.16, -0.52, 0.04, op],
+      shop: [0, sale.mid + 0.2, 0, 0, 0, 0, sh], shopIn: [0, -H, -9, 0.9, 0.2, 0, 0.6], shopOut: [0, sale.mid + 2, -22, 0.3, 0.5, 0, 0.5],
+      phoneLow: [0, -H - 2, 2, 0.5, 0.5, 0, ch], phoneChat: [0, order.mid, 0, -0.05, -0.16, 0.02, ch], phoneGone: [-W, order.mid - 3, -8, 0, 1.4, 0.2, 0.7],
+      board: [0, crm.mid, 0, 0, 0, 0, bo], req: [0, you.mid - 0.45, 0.6, 0, -0.14, 0.02, rq], logo: [0.9, you.mid - 0.45 + 2.35 * rq + 0.35, -1.6, 0, -0.25, 0, 0.8], W,
+    };
   }
   resize();
 
@@ -523,7 +535,7 @@ export async function createScene(canvas) {
 
     const ping = seg(p, 0.9, 0.97);
     toast.visible = ping > 0;
-    toastAt.position.set(small ? 0.55 : SW / 2 - 3.1, (small ? -SH / 2 + 0.3 : SH / 2 + 0.25) + (1 - out(ping)) * (small ? -1.2 : 1.2), 1.1 + Math.sin(time * 1.3) * 0.05);
+    toastAt.position.set(small ? 0.55 : SW / 2 - 3.1, (small ? -SH / 2 + 0.42 : SH / 2 + 0.25) + (1 - out(ping)) * (small ? -1.2 : 1.2), 1.1 + Math.sin(time * 1.3) * 0.05);
     toastAt.rotation.set(0, 0, (1 - out(ping)) * 0.25 - 0.02);
     toastAt.scale.setScalar(Math.max(0.001, back(ping)) * (small ? 1.05 : 0.95));
     toastAt.updateWorldMatrix(true, false);
@@ -576,7 +588,10 @@ export async function createScene(canvas) {
       const n = k === 'photo' ? node.photo : node[k];
       v1.set(k === 'photo' ? TW / 2 : TW / 2 + 0.05, k === 'photo' ? 0.35 : 0, 0);
       n.localToWorld(v1).project(camera);
-      el.style.transform = `translate(${((v1.x + 1) / 2) * canvas.clientWidth}px, ${((1 - v1.y) / 2) * canvas.clientHeight}px)`;
+      // uzun yozuv ekran chetidan chiqmasin
+      const lx = ((v1.x + 1) / 2) * canvas.clientWidth;
+      const x = small ? Math.min(lx, canvas.clientWidth - 28 - (el.wide ??= el.firstElementChild.offsetWidth)) : lx;
+      el.style.transform = `translate(${x}px, ${((1 - v1.y) / 2) * canvas.clientHeight}px)`;
       el.style.opacity = show;
     }
   }
