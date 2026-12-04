@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
@@ -24,9 +25,12 @@ function russian() {
 /** Yig'ilmaydigan fayllar o'z manzilida qoladi: script.js tema uchun sahifadan oldin ishlaydi, og-* havola kartasida (og-image eskidan ulashilgan havolalar uchun) */
 const plain = () => ({
   name: 'plain-files',
+  apply: 'build',
+  // script.js nomi o'zgarmaydi, Cloudflare uni keshlaydi: mazmuni o'zgarsa, ?v= ham o'zi o'zgaradi
+  transformIndexHtml: (html) => html.replace(/script\.js\?v=\w+/g, `script.js?v=${createHash('sha256').update(readFileSync(path.join(root, 'script.js'))).digest('hex').slice(0, 8)}`),
   writeBundle({ dir }) {
     mkdirSync(path.join(dir, 'images'), { recursive: true });
-    for (const f of ['script.js', 'images/og-uz.png', 'images/og-ru.png', 'images/og-image.png']) copyFileSync(path.join(root, f), path.join(dir, f));
+    for (const f of ['script.js', 'images/og-uz.png', 'images/og-ru.png', 'images/og-image.png', 'images/favicon-32.png', 'robots.txt', 'sitemap.xml']) copyFileSync(path.join(root, f), path.join(dir, f));
   },
 });
 

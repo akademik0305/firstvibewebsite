@@ -15,17 +15,15 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 - Oldingi lime dizayn (Unbounded, qora va lime) saqlangan: `dizayn-lime` branch, `lime-2026-12-04` tegi.
 - Light va dark tema doim ikkalasi ham ishlashi kerak.
 - Oddiylik: ortiqcha bezak qo'shma.
-- Animatsiya faqat yengil: 0.5 soniyadan qisqa, 16px dan ko'p siljimaydi,
+- 3D hikoyadan tashqari animatsiya faqat yengil: 0.5 soniyadan qisqa, 16px dan ko'p siljimaydi,
   aylanish/kattalashish/tebranish yo'q. "Animatsiyani kamaytirish"
   (`prefers-reduced-motion`) yoqilganda hammasi o'chadi.
 
 ## Texnik chegaralar
-- Sayt faqat 3 fayl: `index.html`, `style.css`, `script.js`. Rasmlar `images/` papkasida.
-  Bundan tashqari repoda faqat deploy uchun `.github/workflows/deploy.yml` bor.
-  So'rov shakli alohida CRM'ga yuboradi, bu repoda backend yo'q.
-- Framework, build vositasi, npm yo'q. Faqat sof HTML, CSS va JS.
+- Sayt: `index.html`, `style.css`, `script.js` va 3D hikoya (`src/story`, Three.js). Vite yig'adi: `npm run dev` (8766), `npm run build`.
+  3D alohida bo'lak bo'lib keyin yuklanadi: matn va tugmalar uni kutmaydi, WebGL bo'lmasa sahifa baribir o'qiladi.
 - Tashqi resurs faqat Google Fonts va CRM'ga so'rov (`https://crm.onecoder.uz/api/public/leads`).
-- `style.css`, `script.js` yoki belgilar o'zgarsa, `index.html`dagi `?v=` raqamini oshir: Cloudflare va brauzer eskisini bir necha soat saqlaydi.
+- `?v=` raqamlarini qo'lda oshirish shart emas: yig'ishda fayl mazmunidan olinadi.
 - Telefon ekraniga mos bo'lsin: 320px va 375px kenglikda gorizontal skroll bo'lmasin.
   Telefonda bosiladigan joylar kamida 44px.
 - Parol, token yoki API kalitlarni hech qachon faylga yozma.
@@ -53,7 +51,7 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 ## Rasmlar (`images/`)
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — gradientli uch chiziq, CRM bilan bir xil belgi.
 - `project-*.webp` — Ishlarim kartalaridagi sayt skrinshotlari, 800×450 (16:9), WebP.
-- `og-image.png` — havola kartasi rasmi, 1200×630 PNG (Telegram SVG'ni ko'rsatmaydi).
+- `og-uz.png`, `og-ru.png` — havola kartasi rasmlari, 1200×630. Yangilash: `node tools/og.mjs`. `og-image.png` eskidan ulashilgan havolalar uchun turadi.
 - Logo, sarlavha yoki aloqa ma'lumoti o'zgarsa, favicon PNG'lari va `og-image.png`
   ni qayta yasa. Rasm yasash uchun vaqtinchalik fayllar loyiha papkasiga yozilmaydi.
 
@@ -63,12 +61,11 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
   Server IP'sini repoga yozma — u Cloudflare ortida yashirin turishi kerak.
 - HTTPS: Cloudflare Origin Certificate, rejim Full (strict), Always Use HTTPS yoqilgan.
   Firewall 80/443 ni faqat Cloudflare IP'lariga ochadi (ro'yxat serverda oyiga bir marta avtomatik yangilanadi).
-- Nginx faqat oq ro'yxatdagi fayllarni beradi (`index.html`, `style.css`, `script.js`, `images/`).
-  Yangi fayl yoki papka qo'shilsa, serverdagi Nginx sozlamasiga ham qo'shish kerak.
-- `main` ga push → GitHub Actions (`.github/workflows/deploy.yml`): `check` → `deploy`.
-  Deploy SSH orqali serverdagi `/usr/local/bin/onecoder-deploy` ni ishga tushiradi
-  (GitHub kaliti faqat shu buyruqqa cheklangan). Build/migratsiya kabi yangi qadamlar shu skriptga qo'shiladi.
-  Secrets: `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`.
+- `main` ga push → GitHub Actions: sayt yig'iladi (`npm run build`), tekshiriladi va `dist` serverga yuboriladi. Server tomonida `deploy/onecoder-deploy`
+  (`/usr/local/bin/` da, GitHub kaliti faqat shuni ishga tushira oladi): har joylash `/srv/onecoder-site/releases/<vaqt>`, `current` havolasi almashadi, oxirgi 5 nusxa turadi.
+- Oldingi nusxaga qaytish: GitHub → Actions → Deploy → Run workflow → `qaytar`.
+- Nginx oq ro'yxat bilan ishlaydi (`deploy/onecoder-site.conf`). Yangi turdagi fayl yoki papka qo'shilsa, shu yerga ham, serverga ham qo'shiladi (`deploy/server-setup.sh`, sudo).
+- Joylash skripti o'zgarsa: `npm run build && deploy/test.sh`. Secrets: `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`.
 - GitHub Pages (https://akademik0305.github.io/firstvibewebsite/) hozircha ham ishlaydi —
   o'chiriladi yoki onecoder.uz ga yo'naltiriladi.
 - Push faqat foydalanuvchi aytganda.
