@@ -1,0 +1,103 @@
+.story { position: relative; height: 760vh; margin-top: -80px; }
+/* lvh: telefonda manzil qatori yashirinsa ham sahna ekranni to'liq yopadi. Yozuv va tugmalar svh ichida, doim ko'rinadi */
+.stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.stage::before { content: ""; position: absolute; inset: -10%; background: radial-gradient(38% 46% at 78% 30%, rgba(255, 147, 220, 0.34), transparent 70%), radial-gradient(36% 46% at 96% 78%, rgba(69, 205, 251, 0.34), transparent 70%), radial-gradient(34% 40% at 56% 92%, rgba(255, 191, 122, 0.32), transparent 70%); }
+:root[data-theme="dark"] .stage::before { opacity: 0.55; }
+#story-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
+.story.ready #story-canvas { opacity: 1; }
+
+.step { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(26px); transition: opacity 0.2s ease, transform 0.3s ease, visibility 0s 0.2s; }
+.step.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s; }
+.step > * { max-width: 560px; }
+.step.on > * { pointer-events: auto; }
+.step .hero-title { margin: 0 0 18px; font-size: clamp(40px, 5.2vw, 72px); }
+.step .title { font-size: clamp(34px, 4.2vw, 58px); }
+.step .title span { display: block; font-weight: 300; color: var(--muted); }
+.step .about { font-size: 18px; max-width: 440px; }
+.step .title + .about { margin-top: 18px; }
+.step .hero-actions { margin-top: 28px; }
+.step:not([data-step="hero"]) > * { max-width: 460px; }
+.skip { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: var(--muted); font-size: 16px; text-underline-offset: 4px; }
+.skip:hover { color: var(--text); }
+.step[data-step="shop"] .title { overflow-wrap: anywhere; }
+/* Hikoya ustida menyu foni shaffof: sahnani kesmasin */
+.in-story .nav-bar:not(.menu-open) { background: none; backdrop-filter: none; }
+
+.try { margin-top: 28px; padding: 10px; border-radius: 26px; background: color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter: blur(16px); box-shadow: var(--shadow); max-width: 500px; }
+.try-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
+.try label { display: block; padding: 10px 16px 9px; border-radius: 18px; background: var(--bg); cursor: text; }
+.try label + .try-row, .try-row + .btn { margin-top: 8px; }
+.try label span { display: block; font-size: 13px; color: var(--muted); }
+.try input { width: 100%; border: 0; background: none; color: var(--text); font: inherit; font-size: 17px; font-weight: 500; padding: 1px 0; outline: 0; }
+.try input::placeholder { color: var(--muted); font-weight: 400; opacity: 0.75; }
+.try label:focus-within { box-shadow: inset 0 0 0 2px var(--text); }
+.try .btn { width: 100%; }
+.samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.samples button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: color-mix(in srgb, var(--card) 70%, transparent); color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+.samples button:hover { color: var(--text); background: var(--card); }
+
+.tag3d { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; white-space: nowrap; font-size: 15px; font-weight: 500; }
+.tag3d::before { content: ""; position: absolute; left: 4px; top: 0; width: 46px; height: 1.5px; background: currentColor; opacity: 0.5; }
+.tag3d b { position: relative; left: 52px; top: -14px; font-weight: 500; padding: 4px 11px; border-radius: 10px; background: var(--card); box-shadow: var(--shadow); }
+
+.story.flat { height: auto; }
+.story.flat .stage { height: auto; min-height: 100svh; }
+.story.flat .step { position: static; opacity: 1; visibility: visible; transform: none; padding-top: 110px; padding-bottom: 30px; }
+.story.flat .step > * { pointer-events: auto; }
+.story.flat .tag3d, .story.flat .skip { display: none; }
+
+@media (max-width: 820px) {
+  .story { height: 700vh; margin-top: -72px; }
+  .step { justify-content: flex-start; padding-top: 84px; bottom: auto; height: 100vh; height: 100svh; }
+  .step .hero-title { font-size: clamp(32px, 9.6vw, 46px); margin-bottom: 0; }
+  .step .title { font-size: clamp(26px, 7.6vw, 40px); line-height: 1.12; }
+  .step .about { font-size: 16px; line-height: 1.5; }
+  .step .title + .about { margin-top: 10px; }
+  .long-name .step[data-step="shop"] .title { font-size: 26px; }
+  /* Forma pastda va ixcham: do'kon va mahsulot yonma-yon, narx namunadan olinadi */
+  .try { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin: auto 0 12px; padding: 7px; border-radius: 22px; }
+  .try-row { display: contents; }
+  .try-row label:last-child { display: none; }
+  .try label { min-width: 0; padding: 7px 12px 6px; border-radius: 16px; }
+  .try label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .try .btn, .try label + .try-row, .try-row + .btn { margin-top: 0; }
+  .try .btn { grid-column: 1 / -1; min-height: 48px; }
+  .samples { display: none; }
+  .tag3d { font-size: 14px; }
+  .tag3d::before { width: 16px; }
+  .tag3d b { left: 20px; top: -13px; padding: 3px 9px; }
+  .step[data-step="shop"] .hero-actions, .step[data-step="you"] .hero-actions { margin: auto 0 14px; }
+  .skip { position: absolute; right: 16px; bottom: 0; margin: 0; font-size: 15px; }
+}
+/* Telefonda sarlavha yetadi: joy 3D'ga qoladi, izohlar pastdagi bo'limlarda bor */
+@media (max-width: 599px), (max-width: 820px) and (max-height: 719px) {
+  .step .about { display: none; }
+}
+@media (min-width: 821px) and (max-height: 760px) {
+  .step { padding-top: 64px; }
+  .samples { display: none; }
+  .step .hero-title { font-size: clamp(38px, 4.4vw, 58px); }
+}
+/* Ikkinchi tugma: ochiq rangda */
+.btn-demo { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+.shop-panel .btn-demo { margin-top: 10px; background: var(--bg); box-shadow: none; }
+.step .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 820px) { .step .hero-actions { gap: 8px; } .step .hero-actions .btn { padding-left: 10px; padding-right: 10px; font-size: 15px; } }
+/* Telefon yonbosh ushlanganda: past va keng ekran */
+@media (min-width: 821px) and (max-height: 520px) {
+  .step { padding-top: 56px; }
+  .step .about { display: none; }
+  .step .hero-title { font-size: 34px; margin-bottom: 0; }
+  .step .title { font-size: 32px; }
+  .step .hero-actions { margin-top: 16px; }
+  .try { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 400px; margin-top: 14px; }
+  .try-row { display: contents; }
+  .try-row label:last-child { display: none; }
+  .try .btn { grid-column: 1 / -1; }
+  .try label + .try-row, .try-row + .btn { margin-top: 0; }
+}
+@media (max-width: 359px) {
+  .step .hero-actions { flex-wrap: nowrap; gap: 6px; }
+  .step .hero-actions .btn { padding-left: 8px; padding-right: 8px; font-size: 13px; }
+}
+@media (min-width: 600px) and (max-width: 820px) { .step .hero-title { margin-bottom: 12px; } }
