@@ -111,6 +111,8 @@ export const RU = {
   'ERP va avtomatlashtirish': 'ERP и автоматизация',
   "5 000 000 so'mdan": 'от 5 000 000 сум',
   "Telegram kanaldan onlayn do'kon": 'Онлайн-магазин из Telegram-канала',
+  'Sayt: landing, vizitka, kompaniya': 'Сайт: лендинг, визитка, компания',
+  "Onlayn do'kon, Telegram kanaldan ham": 'Онлайн-магазин, в том числе из Telegram-канала',
   "1 500 000 so'mdan": 'от 1 500 000 сум',
   "Domen, hosting va HTTPS sozlash 150 000 so'mdan (domen va hosting to'lovi alohida). To'lov: 30% oldindan, 70% ish topshirilganda. Ikkinchi buyurtmaga 5%, uchinchisidan boshlab 10% chegirma.": 'Настройка домена, хостинга и HTTPS от 150 000 сум (сами домен и хостинг оплачиваются отдельно). Оплата: 30% вперёд, 70% при сдаче. Скидка 5% на второй заказ и 10% начиная с третьего.',
 
