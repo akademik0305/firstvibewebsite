@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { fitText, font, Paper, pill, slab, white } from './shapes.js';
 import { KINDS, kindOf, neighbours, tagsOf } from './kinds.js';
 import { product } from './products.js';
+import { createFinale } from './finale.js';
 
 // ---------- Yordamchilar ----------
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -339,7 +340,9 @@ export async function createScene(canvas) {
   const toastFace = new Paper(3.9, 0.96, { r: 0.28, scale: 200, transparent: false });
   toastFace.mesh.position.z = 0.045;
   toast.add(slab(3.94, 1.0, 0.3, 0.08, white(), 0.02), toastFace.mesh);
-  shop.add(toast);
+  world.add(toast);
+  const toastAt = new Object3D(); // do'kondagi o'rni
+  shop.add(toastAt);
   function drawToast(d) {
     toastFace.draw((c, w, h) => {
       c.fillStyle = '#fff';
@@ -387,6 +390,8 @@ export async function createScene(canvas) {
   });
   world.add(shade.mesh);
 
+  const finale = createFinale({ world, phone, small, shadow: softTex.mesh });
+
   // ---------- Joylashuv (ekran o'lchamiga qarab) ----------
   let pose;
   function resize() {
@@ -406,6 +411,15 @@ export async function createScene(canvas) {
     pose = small
       ? { phone: [0, -H / 2 + 1.55, 0, -0.12, -0.28, 0.04, 0.86], phoneOut: [-3.4, -H / 2 - 5, -5, -0.4, 0.9, 0.2, 0.8], open: [-0.3, -1.1, 0.6, 0.2, -0.66, 0.05, 0.98], shop: [0, mid, 0, 0, 0, 0, fit], shopIn: [0, -H, -9, 0.9, 0.2, 0, 0.6] }
       : { phone: [4.35, -0.35, 0, -0.1, -0.46, 0.07, 1.13], phoneOut: [9.5, -2.5, -9, -0.2, -1.3, 0.2, 1], open: [3.1, 0.3, 1.2, 0.2, -0.72, 0.05, 1.22], shop: [3.15, -0.25, 0, 0, -0.13, 0, 0.83], shopIn: [6, -11, -11, 1.0, -0.6, 0.1, 0.7] };
+    // Ikkinchi yarim: telefonda matndan pastdagi bo'sh joy o'rtasiga
+    const free = h - (h < 720 ? 215 : 255) - 24, freeMid = H / 2 - ((h - 24 - free / 2) / h) * H, room = (free / h) * H;
+    pose.shopOut = small ? [0, mid + 2, -22, 0.3, 0.5, 0, 0.5] : [9, 3, -22, 0.2, -1.1, 0.1, 0.6];
+    pose.phoneLow = small ? [0, -H - 2, 2, 0.5, 0.5, 0, 0.8] : [3.4, -11, 2, 0.5, 0.9, 0.1, 1];
+    pose.phoneChat = small ? [0, freeMid, 0, -0.06, -0.2, 0.02, Math.min(0.98, room / 6.6)] : [3.6, -0.3, 0, -0.06, -0.4, 0.05, 1.2];
+    pose.phoneGone = small ? [-5, freeMid - 3, -8, 0, 1.4, 0.2, 0.7] : [-3, -9, -8, 0.3, 1.2, 0.3, 0.9];
+    finale.setPose(small
+      ? { board: [0, freeMid, 0, 0, 0, 0, Math.min(0.98, room / finale.BH)], req: [0, freeMid + (h < 720 ? 0.5 : 0.2), 0.8, 0, -0.16, 0.02, Math.min(0.98, (room - 1.6) / 4.9)], logo: [1.5, freeMid + 1.9, -3.5, 0, -0.4, 0, 0.85] }
+      : { board: [3.15, -0.25, 0, 0, -0.13, 0, 0.86], req: [4.1, -0.2, 0.8, -0.04, -0.32, 0.04, 1.18], logo: [1.7, 1.75, -2.4, 0, -0.1, 0, 1.15] });
   }
   resize();
 
@@ -419,7 +433,9 @@ export async function createScene(canvas) {
   shop.add(inShop);
   const labels = {}; // qatlam yonidagi yozuvlar: DOM elementlar
 
-  function frameAt(p, time) {
+  /** T: 0..1 — post do'konga aylanadi, 1..2 — buyurtma, CRM, so'rov (finale.js) */
+  function frameAt(T, time) {
+    const p = Math.min(1, T), t = Math.max(0, T - 1);
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
     const lift = ease(seg(p, 0.04, 0.3)); // postning telefondan chiqishi
@@ -436,14 +452,24 @@ export async function createScene(canvas) {
     phone.position.y += float * (1 - lift);
     phone.rotation.y += pointer.x * 0.12;
     phone.rotation.x += pointer.y * 0.06;
-    phone.visible = p < 0.52;
+    phone.visible = p < 0.52 || (t > 0.02 && t < 0.56);
+    if (t > 0) {
+      const gone = ease(seg(t, 0.38, 0.56));
+      if (gone > 0) place(phone, pose.phoneChat, pose.phoneGone, gone);
+      else place(phone, pose.phoneLow, pose.phoneChat, out(seg(t, 0.02, 0.16)));
+      phone.position.y += float;
+      phone.rotation.y += pointer.x * 0.12;
+    }
+    screen.mesh.visible = t === 0;
     phone.updateMatrixWorld(true);
 
     // do'kon
     place(shop, pose.shopIn, pose.shop, out(seg(p, 0.5, 0.78)));
     shop.rotation.y += pointer.x * 0.07;
     shop.rotation.x += pointer.y * 0.04;
-    shop.visible = p > 0.5;
+    if (t > 0) place(shop, pose.shop, pose.shopOut, ease(seg(t, 0.01, 0.2)));
+    shop.visible = p > 0.5 && t < 0.2;
+    item.visible = t < 0.2;
     shop.updateMatrixWorld(true);
 
     // post: telefondagi o'rni → ochiq holat → do'kondagi katak
@@ -496,9 +522,12 @@ export async function createScene(canvas) {
 
     const ping = seg(p, 0.9, 0.97);
     toast.visible = ping > 0;
-    toast.position.set(small ? 0.55 : SW / 2 - 3.1, (small ? -SH / 2 + 0.3 : SH / 2 + 0.25) + (1 - out(ping)) * (small ? -1.2 : 1.2), 1.1 + Math.sin(time * 1.3) * 0.05);
-    toast.rotation.set(0, 0, (1 - out(ping)) * 0.25 - 0.02);
-    toast.scale.setScalar(Math.max(0.001, back(ping)) * (small ? 1.05 : 0.95));
+    toastAt.position.set(small ? 0.55 : SW / 2 - 3.1, (small ? -SH / 2 + 0.3 : SH / 2 + 0.25) + (1 - out(ping)) * (small ? -1.2 : 1.2), 1.1 + Math.sin(time * 1.3) * 0.05);
+    toastAt.rotation.set(0, 0, (1 - out(ping)) * 0.25 - 0.02);
+    toastAt.scale.setScalar(Math.max(0.001, back(ping)) * (small ? 1.05 : 0.95));
+    toastAt.updateWorldMatrix(true, false);
+    toastAt.matrixWorld.decompose(toast.position, toast.quaternion, toast.scale);
+    const spark = finale.frameAt(t, time, pointer, toast);
 
     // uchqunlar: ajralganda atrofida aylanadi, keyin do'konga so'riladi
     const burst = out(seg(p, 0.24, 0.44)), suck = ease(seg(p, 0.58, 0.8));
@@ -514,6 +543,19 @@ export async function createScene(canvas) {
         dummy.position.lerp(v2, u);
         dummy.rotation.set(time * 0.6 * s.s + s.spin, time * 0.4 + s.spin, s.spin);
         dummy.scale.setScalar(Math.max(0.0001, s.s * b * (1 - u) * (small ? 0.75 : 1)));
+        dummy.updateMatrix();
+        bits.setMatrixAt(i, dummy.matrix);
+      }
+      bits.instanceMatrix.needsUpdate = true;
+    }
+
+    if (spark) {
+      bits.visible = true;
+      for (let i = 0; i < COUNT; i++) {
+        const s = seeds[i], r = out(spark.power) * s.r * (small ? 0.9 : 1.5);
+        dummy.position.set(spark.center.x + Math.cos(s.a) * r, spark.center.y + Math.sin(s.a) * r - spark.power * spark.power * 1.2, spark.center.z + 0.4 + s.d * r * 0.5);
+        dummy.rotation.set(spark.power * 6 * s.s + s.spin, spark.power * 4 + s.spin, s.spin);
+        dummy.scale.setScalar(Math.max(0.0001, s.s * (1 - spark.power) * (small ? 0.7 : 0.9)));
         dummy.updateMatrix();
         bits.setMatrixAt(i, dummy.matrix);
       }
@@ -560,8 +602,13 @@ export async function createScene(canvas) {
       data = { ...d };
       drawItem(d);
       drawToast(d);
+      finale.setData(d, k);
       return k;
     },
-    warm: () => renderer.compileAsync(scene, camera),
+    /** Shader va rasmlar oldindan tayyorlanadi: skroll paytida tutilib qolmasin */
+    async warm() {
+      scene.traverse((o) => o.material?.map && renderer.initTexture(o.material.map));
+      await renderer.compileAsync(scene, camera);
+    },
   };
 }

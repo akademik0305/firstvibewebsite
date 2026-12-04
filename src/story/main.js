@@ -16,11 +16,15 @@ function read() {
 
 // ---------- Skroll ----------
 // Orqa fondagi tabda oyna o'lchami 0 bo'lishi mumkin: nolga bo'linmasin
-const progress = () => Math.min(1, Math.max(0, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
+const progress = () => 2 * Math.min(1, Math.max(0, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
 // Sahnalar orasida matn yo'qolib qolmasin: biri tugagan joyda keyingisi boshlanadi
-const FROM = { hero: -1, split: 0.14, shop: 0.6 };
+// Hikoya vaqti 0..2: 1 gacha post do'konga aylanadi, keyin buyurtma, CRM va so'rov
+const FROM = { hero: -1, split: 0.14, shop: 0.6, order: 1.04, crm: 1.41, you: 1.86 };
+// "Animatsiyani kamaytirish" yoqilgan bo'lsa, har qadamda bitta tayyor kadr turadi
+const STILL = { hero: 0, split: 0.5, shop: 1, order: 1.24, crm: 1.6, you: 2 };
+const stepAt = (p) => steps.findLast((el) => p >= FROM[el.dataset.step]);
 function showSteps(p) {
-  const now = steps.findLast((el) => p >= FROM[el.dataset.step]);
+  const now = stepAt(p);
   for (const el of steps) el.classList.toggle('on', el === now);
 }
 
@@ -86,7 +90,7 @@ async function start() {
     const target = progress();
     p = calm ? target : p + (target - p) * (1 - Math.exp(-dt * 7));
     if (Math.abs(target - p) < 0.0004) p = target;
-    scene.frameAt(p, calm ? 0 : (now - began) / 1000);
+    scene.frameAt(calm ? STILL[stepAt(p).dataset.step] : p, calm ? 0 : (now - began) / 1000);
     showSteps(p);
     document.body.classList.toggle('in-story', story.getBoundingClientRect().bottom > 120);
     stats.p = p;
@@ -133,7 +137,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   document.activeElement?.blur();
   if (!webgl) return story.querySelector('[data-step="shop"]').scrollIntoView();
-  const top = story.offsetTop + (story.offsetHeight - innerHeight) * 0.42;
+  const top = story.offsetTop + (story.offsetHeight - innerHeight) * 0.21;
   scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
 });
 story.querySelectorAll('[data-sample]').forEach((b) =>

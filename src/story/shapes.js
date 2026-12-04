@@ -52,6 +52,15 @@ export class Paper {
     this.texture.needsUpdate = true;
     return this;
   }
+  /** Xuddi shu, lekin 1 dunyo birligi = 100 px: mayda yozuv va emoji uchun */
+  drawPx(fn) {
+    return this.draw((c, w, h) => {
+      c.save();
+      c.scale(0.01, 0.01);
+      fn(c, w * 100, h * 100);
+      c.restore();
+    });
+  }
 }
 
 export const font = (size, weight = 500) => `${weight} ${size}px Onest, system-ui, sans-serif`;
