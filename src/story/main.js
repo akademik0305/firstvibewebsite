@@ -1,0 +1,114 @@
+// "Bitta postning sayohati": matn va tugmalar oddiy HTML, 3D keyin yuklanadi va skrollga bog'lanadi.
+import { KINDS, kindOf } from './kinds.js';
+
+const story = document.getElementById('story');
+const canvas = document.getElementById('story-canvas');
+const form = document.getElementById('story-form');
+const steps = [...story.querySelectorAll('[data-step]')];
+const DEFAULT = { shop: "Sizning do'koningiz", product: KINDS.noutbuk.sample, price: KINDS.noutbuk.price };
+
+const digits = (s) => s.replace(/\D/g, '').slice(0, 12).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+function read() {
+  const v = (n) => form.elements[n].value.trim();
+  const product = v('product') || DEFAULT.product;
+  const k = KINDS[kindOf(product)];
+  return { shop: v('shop') || DEFAULT.shop, product, price: digits(v('price')) || k.price };
+}
+
+// ---------- Skroll ----------
+const progress = () => Math.min(1, Math.max(0, -story.getBoundingClientRect().top / (story.offsetHeight - innerHeight)));
+const RANGE = { hero: [-1, 0.13], split: [0.27, 0.56], shop: [0.76, 2] };
+function showSteps(p) {
+  for (const el of steps) {
+    const [a, b] = RANGE[el.dataset.step];
+    el.classList.toggle('on', p >= a && p <= b);
+  }
+}
+
+const names = () => {
+  const d = read();
+  story.querySelectorAll('[data-shop]').forEach((e) => (e.textContent = d.shop));
+};
+names();
+showSteps(progress());
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const webgl = (() => {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2');
+  } catch {
+    return false;
+  }
+})();
+
+if (!webgl) story.classList.add('flat');
+else start();
+
+async function start() {
+  const { createScene } = await import('./scene.js');
+  const scene = await createScene(canvas);
+  story.querySelectorAll('[data-label]').forEach((el) => (scene.labels[el.dataset.label] = el));
+  scene.setData(read());
+  await scene.warm();
+
+  let p = progress(), last = performance.now(), running = false, raf = 0;
+  const began = last;
+  const stats = (window.__story = { frames: 0, slow: 0, ms: [] });
+  function loop(now) {
+    raf = running ? requestAnimationFrame(loop) : 0;
+    const dt = Math.min(0.1, (now - last) / 1000);
+    stats.ms.push(now - last);
+    if (stats.ms.length > 240) stats.ms.shift();
+    last = now;
+    const target = progress();
+    p = calm ? target : p + (target - p) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(target - p) < 0.0004) p = target;
+    scene.frameAt(p, calm ? 0 : (now - began) / 1000);
+    showSteps(p);
+    document.body.classList.toggle('in-story', p < 1);
+    stats.p = p;
+  }
+  // Ko'rinmasa — chizilmaydi (batareya)
+  const toggle = (on) => {
+    if (!on) document.body.classList.remove('in-story');
+    if (on === running) return;
+    running = on;
+    last = performance.now();
+    if (on) raf = requestAnimationFrame(loop);
+    else cancelAnimationFrame(raf);
+  };
+  new IntersectionObserver(([e]) => toggle(e.isIntersecting)).observe(story);
+
+  let w = innerWidth;
+  addEventListener('resize', () => {
+    // telefonda manzil qatori yashirinsa ham resize keladi — faqat kenglik yoki katta o'zgarishda
+    if (scene.small && innerWidth === w) return;
+    w = innerWidth;
+    scene.resize();
+  });
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => scene.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
+
+  let timer;
+  form.addEventListener('input', (e) => {
+    if (e.target.name === 'price') e.target.value = digits(e.target.value);
+    names();
+    clearTimeout(timer);
+    timer = setTimeout(() => scene.setData(read()), 60);
+  });
+  story.classList.add('ready');
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.activeElement?.blur();
+  const top = story.offsetTop + (story.offsetHeight - innerHeight) * 0.42;
+  scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+});
+story.querySelectorAll('[data-sample]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const k = KINDS[b.dataset.sample];
+    form.elements.product.value = k.sample;
+    form.elements.price.value = k.price;
+    form.dispatchEvent(new Event('input', { bubbles: true }));
+  }),
+);

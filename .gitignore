@@ -17,3 +17,5 @@ Thumbs.db
 
 # Loglar
 *.log
+node_modules
+dist

@@ -37,6 +37,8 @@
    "description":"Sayt, Telegram bot, CRM va Telegram kanaldan onlayn do'kon","telephone":"+998331801008","areaServed":"UZ","priceRange":"300 000 so'mdan",
    "founder":{"@type":"Person","name":"Azizbek"},"openingHours":"Mo-Su 08:00-20:00","sameAs":["https://t.me/onecoder_admin","https://t.me/onecoder_channel"]}
   </script>
+  <link rel="stylesheet" href="/src/story/story.css">
+  <script type="module" src="/src/story/main.js"></script>
 </head>
 <body>
   <div class="page">
@@ -78,30 +80,46 @@
     </header>
 
     <main>
-      <!-- HERO -->
-      <section id="hero" class="hero container">
-        <div class="hero-text">
-          <p class="kicker">Onlayn ishlaymiz, har kuni 08:00 dan 20:00 gacha</p>
-          <h1 class="hero-title">Sayt, bot va CRM <span>biznesingiz uchun.</span></h1>
-          <p class="about">OneCoder Telegram kanalingizni onlayn do'konga aylantiradi, sayt, bot va CRM tizimlar yaratadi. Konsultatsiya bepul.</p>
-          <div class="hero-actions">
-            <a class="btn btn-dark" href="#aloqa">So'rov qoldirish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-light" href="#ishlarim">Ishlarni ko'rish</a>
+      <!-- HIKOYA: bitta postning sayohati (src/story) -->
+      <section id="hero" class="story-wrap">
+        <div class="story" id="story">
+          <div class="stage">
+            <canvas id="story-canvas" aria-hidden="true"></canvas>
+            <span class="tag3d" data-label="photo" aria-hidden="true"><b>Rasm</b></span>
+            <span class="tag3d" data-label="name" aria-hidden="true"><b>Nomi</b></span>
+            <span class="tag3d" data-label="tags" aria-hidden="true"><b>Xususiyatlari</b></span>
+            <span class="tag3d" data-label="price" aria-hidden="true"><b>Narxi</b></span>
+
+            <div class="step container on" data-step="hero">
+              <h1 class="hero-title">Bitta postdan <span>butun do'kon.</span></h1>
+              <p class="about">Do'koningiz nomini yozing va pastga tushing: kanalingizdagi post qanday qilib saytga aylanishini ko'rasiz.</p>
+              <form class="try" id="story-form" autocomplete="off">
+                <label><span>Do'kon yoki kanal nomi</span><input name="shop" type="text" maxlength="28" placeholder="Sizning do'koningiz"></label>
+                <div class="try-row">
+                  <label><span>Mahsulot</span><input name="product" type="text" maxlength="32" placeholder="Noutbuk Core i5"></label>
+                  <label><span>Narxi, so'm</span><input name="price" type="text" inputmode="numeric" placeholder="5 200 000"></label>
+                </div>
+                <button class="btn btn-dark" type="submit">Saytga aylantirish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+              </form>
+              <div class="samples" aria-label="Namunalar">
+                <button type="button" data-sample="telefon">Telefon</button>
+                <button type="button" data-sample="quloqchin">Quloqchin</button>
+                <button type="button" data-sample="kiyim">Kiyim</button>
+                <button type="button" data-sample="boshqa">Sovg'a</button>
+              </div>
+            </div>
+
+            <div class="step container" data-step="split">
+              <h2 class="title">Sayt postni <span>o'zi o'qiydi.</span></h2>
+              <p class="about">Siz odatdagidek kanalga yozasiz. Rasm, nom, xususiyat va narx o'z joyiga ajraladi.</p>
+            </div>
+
+            <div class="step container" data-step="shop">
+              <h2 class="title"><b data-shop style="font-weight:500">Sizning do'koningiz</b> <span>ochildi.</span></h2>
+              <p class="about">Har bir post alohida mahsulot sahifasi bo'ladi. Xaridor qidiradi, solishtiradi va buyurtma beradi.</p>
+              <div class="hero-actions"><a class="btn btn-dark" href="#aloqa" data-service="dokon">Do'konim uchun so'rash</a></div>
+            </div>
           </div>
-        </div>
-        <div class="bento">
-          <a class="tile tone pink tile-wide" href="#dokon">
-            <span class="tile-top"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5zM8 9a4 4 0 0 1 8 0"/></svg></span><span class="chip-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            <span class="tile-text"><small>Asosiy mahsulot</small><strong>Telegram kanaldan onlayn do'kon</strong></span>
-          </a>
-          <a class="tile" href="#narxlar">
-            <span class="tile-top"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><path d="M7.5 8h.01"/></svg></span><span class="chip-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            <span class="tile-text"><small>Sayt</small><strong>500 000</strong><small>so'mdan</small></span>
-          </a>
-          <a class="tile" href="#tartib">
-            <span class="tile-top"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="chip-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-            <span class="tile-text"><small>Bepul texnik yordam</small><strong>1 yil</strong><small>topshirilgandan keyin</small></span>
-          </a>
         </div>
       </section>
 
