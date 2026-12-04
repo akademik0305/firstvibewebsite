@@ -2,7 +2,7 @@
 import { KINDS, kindOf } from './kinds.js';
 
 const story = document.getElementById('story');
-const canvas = document.getElementById('story-canvas');
+let canvas = document.getElementById('story-canvas');
 const form = document.getElementById('story-form');
 const steps = [...story.querySelectorAll('[data-step]')];
 const DEFAULT = { shop: "Sizning do'koningiz", product: KINDS.noutbuk.sample, price: KINDS.noutbuk.price };
@@ -16,7 +16,8 @@ function read() {
 }
 
 // ---------- Skroll ----------
-const progress = () => Math.min(1, Math.max(0, -story.getBoundingClientRect().top / (story.offsetHeight - innerHeight)));
+// Orqa fondagi tabda oyna o'lchami 0 bo'lishi mumkin: nolga bo'linmasin
+const progress = () => Math.min(1, Math.max(0, -story.getBoundingClientRect().top / Math.max(1, story.offsetHeight - innerHeight)));
 const RANGE = { hero: [-1, 0.13], split: [0.27, 0.56], shop: [0.76, 2] };
 function showSteps(p) {
   for (const el of steps) {
@@ -46,10 +47,18 @@ else start();
 
 async function start() {
   const { createScene } = await import('./scene.js');
-  const scene = await createScene(canvas);
-  story.querySelectorAll('[data-label]').forEach((el) => (scene.labels[el.dataset.label] = el));
-  scene.setData(read());
-  await scene.warm();
+  const sized = () => canvas.clientWidth > 0 && canvas.clientHeight > 0;
+  while (!sized()) await new Promise((r) => setTimeout(r, 200));
+  let scene;
+  async function build() {
+    const next = await createScene(canvas);
+    story.querySelectorAll('[data-label]').forEach((el) => (next.labels[el.dataset.label] = el));
+    next.setData(read());
+    await next.warm();
+    next.resize();
+    scene = next;
+  }
+  await build();
 
   let p = progress(), last = performance.now(), running = false, raf = 0;
   const began = last;
@@ -79,12 +88,22 @@ async function start() {
   };
   new IntersectionObserver(([e]) => toggle(e.isIntersecting)).observe(story);
 
-  let w = innerWidth;
-  addEventListener('resize', () => {
-    // telefonda manzil qatori yashirinsa ham resize keladi — faqat kenglik yoki katta o'zgarishda
-    if (scene.small && innerWidth === w) return;
-    w = innerWidth;
-    scene.resize();
+  const watch = new ResizeObserver(() => sized() && scene.resize());
+  watch.observe(canvas);
+  // Telefon va kompyuter tartibi boshqa-boshqa: chegaradan o'tsa sahna qayta quriladi
+  let queue = Promise.resolve();
+  matchMedia('(max-width: 820px)').addEventListener('change', () => {
+    queue = queue.then(async () => {
+      if (!sized() || scene.small === matchMedia('(max-width: 820px)').matches) return;
+      const old = scene.renderer, fresh = canvas.cloneNode(false);
+      watch.disconnect();
+      canvas.replaceWith(fresh);
+      canvas = fresh;
+      await build();
+      old.dispose();
+      old.forceContextLoss();
+      watch.observe(canvas);
+    });
   });
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => scene.point((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
 
