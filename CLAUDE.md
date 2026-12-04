@@ -7,7 +7,8 @@ Asosiy mahsulot: Telegram kanaldan onlayn do'kon. Boshqa xizmatlar: saytlar, Tel
 Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 
 ## Uslub
-- Barcha matnlar o'zbek tilida (lotin yozuvi). Ohang: professional, samimiy, qisqa.
+- Asosiy til o'zbekcha (lotin yozuvi): `index.html`. Ruscha sahifa (`/ru/`) undan `i18n/ru.mjs` lug'ati bilan yasaladi (`ru/` papkasi git'da yo'q). Matn o'zgarsa, lug'atni ham yangila: tarjima qolib ketsa `npm run build` xato beradi. 3D ichidagi yozuvlar `src/story/lang.js`, skriptdagilari `script.js`dagi `T(uz, ru)`.
+- Matn uslubi: Ohang: professional, samimiy, qisqa.
 - Dizayn CRM paneli (`../sotuv-crm/frontend`) bilan bir xil: och kulrang fon, yumaloq oq kartalar, qora tugma. Biri o'zgarsa, ikkinchisini ham moslashtir.
 - Ranglar `style.css` boshidagi `:root` va `.blue/.pink/.amber/.green` da. Gradient faqat karta, belgi va faol menyuda, tugmalar qora.
 - Shrift: Onest (300–600). Sarlavhaning ikkinchi qismi yupqa va kulrang (`.hl`).

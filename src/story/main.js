@@ -1,11 +1,12 @@
 // "Bitta postning sayohati": matn va tugmalar oddiy HTML, 3D keyin yuklanadi va skrollga bog'lanadi.
 import { KINDS, kindOf } from './kinds.js';
+import { isRu, t } from './lang.js';
 
 const story = document.getElementById('story');
 let canvas = document.getElementById('story-canvas');
 const form = document.getElementById('story-form');
 const steps = [...story.querySelectorAll('[data-step]')];
-const DEFAULT = { shop: "Sizning do'koningiz", product: KINDS.noutbuk.items[0][0] };
+const DEFAULT = { shop: t("Sizning do'koningiz"), product: KINDS.noutbuk.items[0][0] };
 const val = (n) => form.elements[n].value.trim();
 
 const digits = (s) => s.replace(/\D/g, '').slice(0, 12).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -40,7 +41,7 @@ const message = document.getElementById('f-message');
 let filled = '';
 function fillRequest() {
   if (message.value && message.value !== filled) return;
-  const parts = [["Do'kon", val('shop')], ['Mahsulot', val('product')], ['Narxi', val('price') && `${digits(val('price'))} so'm`]];
+  const parts = [[t("Do'kon"), val('shop')], [t('Mahsulot'), val('product')], [t('Narxi'), val('price') && `${digits(val('price'))} ${t("so'm")}`]];
   message.value = filled = parts.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
 }
 form.addEventListener('input', (e) => {
@@ -63,12 +64,19 @@ const webgl = (() => {
 if (!webgl) story.classList.add('flat');
 else start();
 
+/** Kirill harflari alohida shrift fayli: canvas ularni o'zi yuklamaydi */
+function loadFont() {
+  const s = val('shop') + val('product');
+  return isRu || /[а-яё]/i.test(s) ? Promise.all([300, 400, 500, 600].map((w) => document.fonts.load(`${w} 20px Onest`, `Aя${s}`))).catch(() => {}) : null;
+}
+
 async function start() {
   const { createScene } = await import('./scene.js');
   const sized = () => canvas.clientWidth > 0 && canvas.clientHeight > 0;
   while (!sized()) await new Promise((r) => setTimeout(r, 200));
   let scene;
   async function build() {
+    await loadFont();
     const next = await createScene(canvas);
     story.querySelectorAll('[data-label]').forEach((el) => (next.labels[el.dataset.label] = el));
     next.setData(read());
@@ -128,7 +136,10 @@ async function start() {
   let timer;
   form.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => scene.setData(read()), 60);
+    timer = setTimeout(async () => {
+      await loadFont();
+      scene.setData(read());
+    }, 60);
   });
   story.classList.add('ready');
 }

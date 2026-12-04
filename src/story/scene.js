@@ -7,6 +7,7 @@ import { fitText, font, Paper, pill, slab, white } from './shapes.js';
 import { KINDS, kindOf, neighbours, tagsOf } from './kinds.js';
 import { product } from './products.js';
 import { createFinale } from './finale.js';
+import { t as tr } from './lang.js';
 
 // ---------- Yordamchilar ----------
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -120,7 +121,7 @@ export async function createScene(canvas) {
       c.fillText(fitText(c, d.shop, w - 1.0, 0.19, 600), 0.8, 0.61);
       c.fillStyle = MUTED;
       c.font = font(0.135, 400);
-      c.fillText('Telegram kanal', 0.8, 0.83);
+      c.fillText(tr('Telegram kanal'), 0.8, 0.83);
       // eski postlar: pastda va tepada chala ko'rinadi
       pill(c, 0.15, 1.22, 2.0, 0.42, 0.16, 'rgba(255,255,255,0.75)');
       pill(c, 0.3, 1.36, 1.4, 0.07, 0.035, '#c9cdd6');
@@ -207,14 +208,14 @@ export async function createScene(canvas) {
     });
     layers.price.draw((c, w, h) => {
       c.fillStyle = INK;
-      c.fillText(fitText(c, `${d.price} so'm`, w - 0.08, 0.27, 600), 0.04, h / 2);
+      c.fillText(fitText(c, `${d.price} ${tr("so'm")}`, w - 0.08, 0.27, 600), 0.04, h / 2);
     });
     layers.button.draw((c, w, h) => {
       pill(c, 0, 0, w, h, 0.12, INK);
       c.fillStyle = '#fff';
       c.textAlign = 'center';
       c.font = font(0.165, 500);
-      c.fillText('Savatga', w / 2, h / 2 + 0.005);
+      c.fillText(tr('Savatga'), w / 2, h / 2 + 0.005);
       c.textAlign = 'left';
     });
   }
@@ -258,7 +259,7 @@ export async function createScene(canvas) {
         pill(c, w - search - 0.85, h / 2 - 0.28, search, 0.56, 0.18, '#ffffff');
         c.fillStyle = '#8a8f9b';
         c.font = font(0.2, 400);
-        c.fillText('Qidirish', w - search - 0.58, h / 2);
+        c.fillText(tr('Qidirish'), w - search - 0.58, h / 2);
       }
       pill(c, w - 0.68, h / 2 - 0.28, 0.56, 0.56, 0.18, INK);
       c.fillStyle = '#fff';
@@ -324,12 +325,12 @@ export async function createScene(canvas) {
         c.fillText(fitText(c, name, w - 0.3, 0.2, 600), 0.15, 1.82);
         drawTags(c, tags, 0.13, 1.98, 0.23);
         c.fillStyle = INK;
-        c.fillText(fitText(c, `${price} so'm`, w - 0.3, 0.25, 600), 0.15, 2.39);
+        c.fillText(fitText(c, `${price} ${tr("so'm")}`, w - 0.3, 0.25, 600), 0.15, 2.39);
         pill(c, 0.12, h - 0.42, w - 0.24, 0.35, 0.12, '#efeff1');
         c.fillStyle = INK;
         c.textAlign = 'center';
         c.font = font(0.155, 500);
-        c.fillText('Savatga', w / 2, h - 0.24);
+        c.fillText(tr('Savatga'), w / 2, h - 0.24);
         c.textAlign = 'left';
       });
     });
@@ -361,9 +362,9 @@ export async function createScene(canvas) {
       c.stroke();
       c.fillStyle = INK;
       c.font = font(0.2, 600);
-      c.fillText('Yangi buyurtma', 0.96, 0.33);
+      c.fillText(tr('Yangi buyurtma'), 0.96, 0.33);
       c.fillStyle = MUTED;
-      c.fillText(fitText(c, `${d.product}, ${d.price} so'm`, w - 1.12, 0.165, 400), 0.96, 0.63);
+      c.fillText(fitText(c, `${d.product}, ${d.price} ${tr("so'm")}`, w - 1.12, 0.165, 400), 0.96, 0.63);
     });
   }
 

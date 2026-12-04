@@ -1,3 +1,7 @@
+// Ruscha sahifa /ru/ (i18n/ru.mjs dan yasaladi). Skriptdagi matnlar shu yerda ikki tilda yoziladi.
+var RU = document.documentElement.lang === 'ru';
+function T(uz, ru) { return RU ? ru : uz; }
+
 // ===== Tema (light / dark) =====
 // Tanlangan tema brauzerda saqlanadi. Saqlanmagan bo'lsa — qurilma sozlamasi olinadi.
 (function () {
@@ -28,7 +32,7 @@
     function setMenu(open) {
       bar.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', open);
-      menuBtn.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
+      menuBtn.setAttribute('aria-label', open ? T('Menyuni yopish', 'Закрыть меню') : T('Menyuni ochish', 'Открыть меню'));
     }
     menuBtn.addEventListener('click', function () {
       setMenu(!bar.classList.contains('menu-open'));
@@ -64,6 +68,9 @@
     }
 
     setupLeadForm();
+
+    // Til almashganda mijoz turgan bo'limida qoladi
+    document.querySelector('.lang').addEventListener('click', function (e) { e.currentTarget.hash = location.hash; });
 
     // Kompyuterda sinash: demo do'kon lokal 3100-portda
     if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
@@ -144,11 +151,11 @@ function setupLeadForm() {
     var contact = form.elements.contact.value.trim();
     var isPhone = /^[+\d\s().-]+$/.test(contact);
     var errors = {};
-    if (form.elements.name.value.trim().length < 2) errors.name = 'Ismingizni yozing';
-    if (!contact) errors.contact = 'Telefon yoki Telegram yozing';
-    else if (isPhone && contact.replace(/\D/g, '').length < 9) errors.contact = "Raqam to'liq emas, masalan 90 123 45 67";
-    else if (!isPhone && !/^(@?[a-z]\w{3,31}|(https?:\/\/)?[\w-]+(\.[\w-]+)+\/\S+)$/i.test(contact)) errors.contact = 'Telefon raqami yoki @username yozing';
-    if (!form.elements.consent.checked) errors.consent = 'Davom etish uchun belgilang';
+    if (form.elements.name.value.trim().length < 2) errors.name = T('Ismingizni yozing', 'Напишите имя');
+    if (!contact) errors.contact = T('Telefon yoki Telegram yozing', 'Укажите телефон или Telegram');
+    else if (isPhone && contact.replace(/\D/g, '').length < 9) errors.contact = T("Raqam to'liq emas, masalan 90 123 45 67", 'Номер неполный, например 90 123 45 67');
+    else if (!isPhone && !/^(@?[a-z]\w{3,31}|(https?:\/\/)?[\w-]+(\.[\w-]+)+\/\S+)$/i.test(contact)) errors.contact = T('Telefon raqami yoki @username yozing', 'Укажите номер телефона или @username');
+    if (!form.elements.consent.checked) errors.consent = T('Davom etish uchun belgilang', 'Отметьте, чтобы продолжить');
     if (showErrors(errors)) return;
 
     var body = {
@@ -157,12 +164,12 @@ function setupLeadForm() {
       message: form.elements.message.value.trim() || null,
       consent: true,
       website: form.elements.website.value,
-      sourceDetail: source
+      sourceDetail: RU ? ((source ? source + ', ' : '') + 'til: ru') : source // Azizbek qaysi tilda javob berishni bilsin
     };
     body[isPhone ? 'phone' : 'contact'] = contact;
 
     button.disabled = true;
-    label.textContent = 'Yuborilmoqda';
+    label.textContent = T('Yuborilmoqda', 'Отправляем');
     var abort = new AbortController();
     var timer = setTimeout(function () { abort.abort(); }, 15000);
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: abort.signal })
@@ -178,29 +185,31 @@ function setupLeadForm() {
           done.focus();
           return;
         }
-        if (r.status === 400 && r.data.errors && showErrors(r.data.errors)) return;
-        showFail(r.status === 429 ? "So'rovlar juda ko'p yuborildi." : "So'rov yuborilmadi.");
+        // Server xatolari o'zbekcha: ruscha sahifada umumiy matn chiqadi
+          if (r.status === 400 && r.data.errors && RU) Object.keys(r.data.errors).forEach(function (k) { r.data.errors[k] = 'Проверьте это поле'; });
+          if (r.status === 400 && r.data.errors && showErrors(r.data.errors)) return;
+        showFail(r.status === 429 ? T("So'rovlar juda ko'p yuborildi.", 'Слишком много заявок подряд.') : T("So'rov yuborilmadi.", 'Заявка не отправлена.'));
       })
-      .catch(function () { showFail("So'rov yuborilmadi, internetni tekshiring."); })
+      .catch(function () { showFail(T("So'rov yuborilmadi, internetni tekshiring.", 'Заявка не отправлена, проверьте интернет.')); })
       .then(function () {
         clearTimeout(timer);
         button.disabled = false;
-        label.textContent = "So'rovni yuborish";
+        label.textContent = T("So'rovni yuborish", 'Отправить заявку');
       });
   });
 
   function showFail(text) {
     fail.innerHTML = '';
-    fail.append(text + " Yozganlaringiz saqlanib turibdi: birozdan keyin qayta yuboring yoki ");
+    fail.append(text + T(' Yozganlaringiz saqlanib turibdi: birozdan keyin qayta yuboring yoki ', ' Текст сохранён: попробуйте чуть позже или '));
     var tg = document.createElement('a');
     tg.href = 'https://t.me/onecoder_admin';
     tg.target = '_blank';
     tg.rel = 'noopener';
-    tg.textContent = "Telegram'da yozing";
+    tg.textContent = T("Telegram'da yozing", 'напишите в Telegram');
     var tel = document.createElement('a');
     tel.href = 'tel:+998331801008';
-    tel.textContent = "qo'ng'iroq qiling";
-    fail.append(tg, ' yoxud ', tel, '.');
+    tel.textContent = T("qo'ng'iroq qiling", 'позвоните');
+    fail.append(tg, T(' yoxud ', ' либо '), tel, '.');
     fail.hidden = false;
   }
 

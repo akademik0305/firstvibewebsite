@@ -3,6 +3,7 @@ import { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, RingGeo
 import { fitText, font, Paper, pill, slab, white } from './shapes.js';
 import { KINDS, neighbours } from './kinds.js';
 import { product } from './products.js';
+import { isRu, t as tr } from './lang.js';
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -13,10 +14,10 @@ const mix = (a, b, t) => a + (b - a) * t;
 
 const INK = '#111317', MUTED = '#666b76', LINK = '#2f86c9';
 const TONE = { blue: ['#c4f1ff', '#45cdfb'], pink: ['#ffd0ee', '#ff79cf'], amber: ['#ffe2b8', '#ffb04f'], green: ['#c8f5dc', '#4fd394'] };
-const COLS = [['Yangi', 'blue'], ["Bog'landik", 'pink'], ['Yetkazishda', 'amber'], ['Sotildi', 'green']];
-const BUYER = 'Dilnoza';
+const COLS = [['Yangi', 'blue'], ["Bog'landik", 'pink'], ['Yetkazishda', 'amber'], ['Sotildi', 'green']].map(([n, c]) => [tr(n), c]);
+const BUYER = tr('Dilnoza');
 // Namuna xaridorlar: [ustun, ism]
-const STAFF = [[0, 'Jasur'], [0, 'Kamola'], [1, 'Sardor'], [2, 'Nodira'], [3, 'Bekzod'], [3, 'Umida']];
+const STAFF = [[0, 'Jasur'], [0, 'Kamola'], [1, 'Sardor'], [2, 'Nodira'], [3, 'Bekzod'], [3, 'Umida']].map(([c, n]) => [c, tr(n)]);
 const K = { w: 2.15, h: 1.5, gap: 0.12 };
 const COL = { w: K.w + 0.24, gap: 0.16, h: 5.65 };
 const BAR = 1.25; // CRM tepa qatori
@@ -81,10 +82,10 @@ export function createFinale({ world, phone, small, shadow }) {
       c.moveTo(49, 71);
       c.lineTo(49, 72);
       c.stroke();
-      text(c, 'Buyurtmalar', 80, 61, 19, 600);
-      text(c, `${d.shop} boti`, 80, 83, 13.5, 400, MUTED, w - 100);
+      text(c, tr('Buyurtmalar'), 80, 61, 19, 600);
+      text(c, isRu ? `Бот «${d.shop}»` : `${d.shop} boti`, 80, 83, 13.5, 400, MUTED, w - 100);
       pill(c, 15, h - 62, w - 30, 46, 23, 'rgba(255,255,255,0.85)');
-      text(c, 'Xabar', 36, h - 39, 15, 400, '#8a8f9b');
+      text(c, tr('Xabar'), 36, h - 39, 15, 400, '#8a8f9b');
     });
   }
 
@@ -118,17 +119,17 @@ export function createFinale({ world, phone, small, shadow }) {
     msgFace[done].drawPx((c, w, h) => {
       c.fillStyle = '#fff';
       c.fillRect(0, 0, w, h);
-      text(c, '🛒 Buyurtma #128', 18, 32, 20, 600);
+      text(c, tr('🛒 Buyurtma #128'), 18, 32, 20, 600);
       text(c, d.shop, 18, 57, 14.5, 400, MUTED, 150);
       pill(c, 16, 76, done ? 150 : 88, 32, 10, done ? '#d5f6e4' : '#daf4ff');
-      text(c, done ? '✅ Qabul qilindi' : '🆕 Yangi', 26, 93, 15.5, 600);
+      text(c, tr(done ? '✅ Qabul qilindi' : '🆕 Yangi'), 26, 93, 15.5, 600);
       text(c, `👤 ${BUYER}`, 18, 134, 16.5);
       text(c, '📞 +998 90 123 45 67', 18, 160, 16.5, 500, LINK);
       c.fillStyle = '#ececef';
       c.fillRect(18, 182, w - 36, 1.5);
       text(c, `1. ${d.product}`, 18, 206, 16.5, 500, INK, w - 36);
-      text(c, `1 × ${d.price} so'm`, 34, 230, 15, 400, MUTED);
-      text(c, `Jami: ${d.price} so'm`, 18, 268, 20, 600, INK, w - 36);
+      text(c, `1 × ${d.price} ${tr("so'm")}`, 34, 230, 15, 400, MUTED);
+      text(c, `${tr('Jami')}: ${d.price} ${tr("so'm")}`, 18, 268, 20, 600, INK, w - 36);
       c.textAlign = 'right';
       text(c, '09:42', w - 14, h - 15, 12.5, 400, '#8a8f9b');
       c.textAlign = 'left';
@@ -138,7 +139,7 @@ export function createFinale({ world, phone, small, shadow }) {
         c.fillStyle = i || done ? '#fff' : '#e3f5ff';
         c.fillRect(0, 0, w, h);
         c.textAlign = 'center';
-        text(c, s, w / 2, h / 2 + 1, 14.5, 600, INK, w - 10);
+        text(c, tr(s), w / 2, h / 2 + 1, 14.5, 600, INK, w - 10);
         c.textAlign = 'left';
       }),
     );
@@ -210,7 +211,7 @@ export function createFinale({ world, phone, small, shadow }) {
         pill(c, 12, 14, 64, 64, 16, grad(c, 12, 14, 64, 64, KINDS[kind].color));
         text(c, name, 88, 31, 18, 600, INK, w - 98);
         text(c, item, 88, 57, 14, 400, MUTED, w - 98);
-        text(c, `${price} so'm`, 14, 100, 18, 600, INK, w - 26);
+        text(c, `${price} ${tr("so'm")}`, 14, 100, 18, 600, INK, w - 26);
         pill(c, 14, 121, 11, 11, 5.5, TONE[COLS[col][1]][1]);
         text(c, COLS[col][0], 32, 127, 13, 500, MUTED);
       });
@@ -257,8 +258,8 @@ export function createFinale({ world, phone, small, shadow }) {
       text(c, d.shop, 76, h / 2 - 11, 24, 600, small ? ink : INK, w - box - 92);
       text(c, 'CRM', 76, h / 2 + 18, 17, 400, small ? soft : MUTED);
       pill(c, w - box, h / 2 - 41, box - 4, 82, 24, grad(c, w - box, 0, box, 0, up ? TONE.green : ['#ffffff', '#f1f1f4']));
-      text(c, 'Bugun sotildi', w - box + 18, h / 2 - 17, 15, 500, '#3c4049');
-      text(c, `${money(value)} so'm`, w - box + 18, h / 2 + 13, 25, 600, INK, box - 36);
+      text(c, tr('Bugun sotildi'), w - box + 18, h / 2 - 17, 15, 500, '#3c4049');
+      text(c, `${money(value)} ${tr("so'm")}`, w - box + 18, h / 2 + 13, 25, 600, INK, box - 36);
     });
   }
   // telefonda tepa qator to'g'ridan-to'g'ri sahifa fonida: tunda oq yozuv
@@ -286,14 +287,14 @@ export function createFinale({ world, phone, small, shadow }) {
       c.fillStyle = '#fff';
       c.fillRect(0, 0, w, h);
       pill(c, 14, 14, w - 28, 148, 24, brand(c, 14, 14, w - 28, 148));
-      text(c, "Sizning", 36, 66, 33, 600);
-      text(c, "so'rovingiz", 36, 104, 33, 600);
-      [["Do'kon", d.shop], ['Nima kerak', "Kanaldan onlayn do'kon"], ['Birinchi mahsulot', d.product]].forEach(([k, v], i) => {
-        text(c, k, 34, 194 + i * 62, 15, 400, MUTED);
+      text(c, tr("Sizning"), 36, 66, 33, 600);
+      text(c, tr("so'rovingiz"), 36, 104, 33, 600);
+      [["Do'kon", d.shop], ['Nima kerak', tr("Kanaldan onlayn do'kon")], ['Birinchi mahsulot', d.product]].forEach(([k, v], i) => {
+        text(c, tr(k), 34, 194 + i * 62, 15, 400, MUTED);
         text(c, v, 34, 218 + i * 62, 21, 600, INK, w - 68);
       });
       pill(c, 26, h - 92, w - 54, 66, 22, '#f1f1f4');
-      text(c, 'Telefon yoki Telegram', 46, h - 58, 18, 500, MUTED);
+      text(c, tr('Telefon yoki Telegram'), 46, h - 58, 18, 500, MUTED);
       c.fillStyle = INK;
       c.fillRect(w - 62, h - 72, 2.5, 27);
     });

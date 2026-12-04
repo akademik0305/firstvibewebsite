@@ -3,14 +3,16 @@
 // Tanilmagan mahsulot "boshqa" bo'ladi: oddiy quti, noto'g'ri buyum ko'rsatilmaydi.
 const BLUE = ['#c4f1ff', '#45cdfb'], PINK = ['#ffd0ee', '#ff79cf'], AMBER = ['#ffe2b8', '#ffb04f'], GREEN = ['#c8f5dc', '#4fd394'], VIOLET = ['#e3d6ff', '#a98bff'];
 
+import { t as tr } from './lang.js';
+
 // items: [nomi, narxi, xususiyatlari] — birinchisi namuna, qolganlari do'kondagi qo'shni kartalar
 export const KINDS = {
   sovga: { test: /sovg'a|подар/, group: 'umumiy', color: VIOLET, items: [["Sovg'a to'plami", '250 000', ['Yangi', 'Quti bilan']], ["Bayram to'plami", '320 000', ['Yangi', 'Quti bilan']]] },
   // Aksessuar va shakli yo'q buyumlar: nomida "telefon" yoki "stol" bo'lsa ham quti
-  quti: { test: /chexol|g'ilof|zaryad|kabel|adapter|sichqoncha|klaviatura|himoya|batareya|lampa|choyshab|dasturxon|чехол|кабел|заряд/ },
+  quti: { test: /chexol|g'ilof|zaryad|kabel|adapter|sichqoncha|klaviatura|himoya|batareya|lampa|choyshab|dasturxon|чехол|кабел|заряд|мышь|мышк|клавиатур|лампа|скатерт|защитн/ },
   sumka: { test: /sumka|ryukzak|portfel|сумк|рюкзак/, group: 'kiyim', color: AMBER, items: [['Charm sumka', '380 000', ['Charm', 'Jigarrang']], ['Ayollar sumkasi', '290 000', ['Yangi', 'Charm']]] },
   krossovka: { test: /krossovka|krosovka|poyabzal|oyoq kiyim|botinka|tufli|\bkeda|nike|adidas|кроссов|обув|пойабзал/, group: 'kiyim', color: BLUE, items: [['Yengil krossovka', '420 000', ['38 dan 44 gacha', 'Yangi']], ['Yugurish uchun', '510 000', ['39 dan 45 gacha', 'Yangi']]] },
-  kiyim: { test: /kiyim|futbolka|ko'yla|koyla|kofta|kurtka|\bshim(lar|i)?\b|xudi|hudi|palto|kostyum|libos|футбол|одежд|куртк|кийим/, group: 'kiyim', color: GREEN, items: [['Paxta futbolka', '120 000', ['S dan XL gacha', 'Paxta']], ['Oq futbolka', '95 000', ['M dan XXL gacha', 'Paxta']]] },
+  kiyim: { test: /kiyim|futbolka|ko'yla|koyla|kofta|kurtka|\bshim(lar|i)?\b|xudi|hudi|palto|kostyum|libos|футбол|одежд|куртк|кийим|рубаш|плать|кофт|брюк|худи/, group: 'kiyim', color: GREEN, items: [['Paxta futbolka', '120 000', ['S dan XL gacha', 'Paxta']], ['Oq futbolka', '95 000', ['M dan XXL gacha', 'Paxta']]] },
   atir: { test: /\batir|parfyum|duxi|krem\b|shampun|kosmetika|парфюм|духи|атир/, group: 'kiyim', color: PINK, items: [['Ayollar atiri', '340 000', ['50 ml', 'Yangi']], ['Erkaklar atiri', '390 000', ['100 ml', 'Yangi']]] },
   muzlatgich: { test: /muzlatgich|muzlatkich|xolodilnik|holodilnik|холодильник|музлатгич/, group: 'uy', color: BLUE, items: [['Muzlatgich 350 l', '4 600 000', ['350 l', 'Yangi']], ['Muzlatgich 240 l', '3 400 000', ['240 l', 'Yangi']]] },
   kirmoshina: { test: /kir (yuv|mosh|mash)|kirmoshina|stiralka|стирал|кир юв/, group: 'uy', color: VIOLET, items: [['Kir yuvish mashinasi', '3 900 000', ['7 kg', 'Yangi']], ['Kir mashinasi 6 kg', '3 300 000', ['6 kg', 'Yangi']]] },
@@ -25,6 +27,8 @@ export const KINDS = {
   boshqa: { test: /./, group: 'umumiy', color: VIOLET, items: [['Mahsulotingiz', '250 000', ['Yangi']]] },
 };
 
+for (const k of Object.values(KINDS)) k.items = k.items?.map(([name, price, tags]) => [tr(name), price, tags.map((x) => (x === 'Yangi' && tr(x) !== x ? 'Новинка' : tr(x)))]);
+
 /** Faqat brend va model yozilgan bo'lsa ("Samsung S24", "Xiaomi 14 Pro") — telefon. "Samsung changyutgich" telefon emas. */
 const PHONE = /^(samsung|xiaomi|honor|huawei|realme|vivo|oppo|apple)(\s+(\S*\d\S*|note|pro|max|ultra|plus|lite|fe|gb))+$/;
 export const clean = (text) => text.toLowerCase().replace(/[’‘ʻʼ`´]/g, "'").replace(/\s+/g, ' ').trim();
@@ -37,7 +41,7 @@ export function kindOf(text) {
 
 /** Nomning o'zida yozilgan xususiyatlar: "350 litr", "16 GB", "43 dyuym" */
 export function tagsOf(text, kind) {
-  const found = text.match(/\d+([.,]\d+)?\s?(gb|tb|гб|litr|l|kg|sm|mm|ml|dyuym|mah|w|vt)(?![a-zа-я])/gi) ?? [];
+  const found = text.match(/\d+([.,]\d+)?\s?(gb|tb|гб|тб|litr|l|л|литр(?:ов|а)?|kg|кг|sm|см|mm|мм|ml|мл|dyuym|дюйм(?:ов|а)?|mah|w|vt)(?![a-zа-я])/gi) ?? [];
   return [...new Set(found), ...KINDS[kind].items[0][2].filter((t) => !found.length || !/\d/.test(t))].slice(0, 2);
 }
 
