@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="1200" height="1200"></canvas>
+<script type="module">
+// Demo mahsulot rasmlari: hikoyadagi 3D buyumlar, studiya yorug'ligi va soya bilan. render.mjs chaqiradi.
+import { ACESFilmicToneMapping, AmbientLight, Box3, CanvasTexture, Color, DirectionalLight, Group, Mesh, MeshBasicMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShadowMaterial, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { product } from '/src/story/products.js';
+import { PRODUCTS } from './catalog.mjs';
+
+const renderer = new WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = SRGBColorSpace;
+renderer.toneMapping = ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = PCFSoftShadowMap;
+const env = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
+
+function backdrop([a, b]) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1024;
+  const x = c.getContext('2d'), g = x.createRadialGradient(440, 380, 60, 512, 512, 760);
+  g.addColorStop(0, a);
+  g.addColorStop(1, b);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 1024, 1024);
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+// Har buyumning uch ko'rinishi: [gorizontal burchak, kamera balandligi]
+const VIEWS = { telefon: [[Math.PI - 0.45, 0.18], [-0.45, 0.18], [0.9, 0.3]], televizor: [[-0.3, 0.12], [0.5, 0.15], [Math.PI - 0.5, 0.2]], kiyim: [[-0.25, 0.08], [0.45, 0.12], [-0.8, 0.2]], krossovka: [[-0.4, 0.22], [0.55, 0.3], [Math.PI - 0.4, 0.25]] };
+const STAND = new Set(['telefon', 'soat', 'kiyim', 'quloqchin']); // havoda, biroz orqaga egilgan
+
+window.shot = (id, view) => {
+  const p = PRODUCTS.find((x) => x.id === id);
+  const scene = new Scene();
+  scene.background = backdrop(p.bg);
+  scene.environment = env;
+  scene.environmentIntensity = 0.55;
+  const obj = product(p.kind);
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.receiveShadow = !o.material.map;
+    if (o.material.color && !o.material.map) {
+      o.material = o.material.clone();
+      const to = p.swap['#' + o.material.color.getHexString()];
+      if (to) o.material.color = new Color(to);
+    }
+  });
+  const [yaw, pitch] = (VIEWS[p.kind] ?? [[-0.5, 0.28], [0.55, 0.28], [Math.PI - 0.6, 0.35]])[view];
+  const holder = new Group();
+  holder.add(obj);
+  holder.rotation.y = yaw;
+  scene.add(holder);
+  const box = new Box3().setFromObject(holder), size = box.getSize(new Vector3()), mid = box.getCenter(new Vector3());
+  holder.position.set(-mid.x, -box.min.y + (STAND.has(p.kind) ? 0.12 : 0), -mid.z);
+  const R = Math.max(size.x, size.y, 0.8);
+  const floor = new Mesh(new PlaneGeometry(20, 20), new ShadowMaterial({ opacity: 0.22 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  const soft = new Mesh(new PlaneGeometry(size.x * 1.9, Math.max(size.z, 0.35) * 2.6), contact());
+  soft.rotation.x = -Math.PI / 2;
+  soft.position.y = 0.002;
+  scene.add(floor, soft, new AmbientLight('#ffffff', 0.35));
+  const key = new DirectionalLight('#fff6ea', 2.6);
+  key.position.set(-2.2, 4.2, 3);
+  key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096);
+  key.shadow.radius = 14;
+  key.shadow.blurSamples = 25;
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.012;
+  Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.5, far: 12 });
+  const fill = new DirectionalLight('#e6f1ff', 0.7);
+  fill.position.set(3, 1.5, 2.5);
+  scene.add(key, fill);
+  const cam = new PerspectiveCamera(24, 1, 0.1, 50), d = (R * 0.5 * 1.62) / Math.tan((12 * Math.PI) / 180);
+  const cy = size.y / 2 + (STAND.has(p.kind) ? 0.12 : 0);
+  cam.position.set(0, cy + Math.sin(pitch) * d, Math.cos(pitch) * d);
+  cam.lookAt(0, cy - 0.04 * R, 0);
+  renderer.render(scene, cam);
+  return document.getElementById('c').toDataURL('image/png').split(',')[1];
+};
+let contactMat;
+function contact() {
+  if (contactMat) return contactMat;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(40,44,60,.34)');
+  g.addColorStop(0.5, 'rgba(40,44,60,.12)');
+  g.addColorStop(1, 'rgba(40,44,60,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 256, 256);
+  return (contactMat = new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false }));
+}
+window.ready = true;
+</script>

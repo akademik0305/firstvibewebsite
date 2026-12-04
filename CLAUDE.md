@@ -84,3 +84,8 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 - Loyihalar, ko'nikmalar va fikrlardagi namunaviy ma'lumotlarni haqiqiy deb ko'rsatma.
 - Commit xabarlari o'zbek tilida.
 - Javoblar o'zbek tilida, qisqa va aniq bo'lsin.
+
+## Demo do'kon
+- "OneCoder Market": to'qima 24 mahsulot, rasmlari hikoyadagi 3D buyumlardan chizilgan (`tools/demo`). Saytdagi `data-demo` havolalar `https://demo.onecoder.uz` ga, lokalda 3100-portga boradi.
+- Yangilash: `npm run dev` yoqiq turganda `node tools/demo/render.mjs && node tools/demo/build.mjs`. Natija `../previews/onecoder-market/site`, uni `../dokon-shablon` ko'rgazma rejimi ochadi.
+- Buyurtma hech qayerga yuborilmaydi (`shop.showcase`), mijozga Telegram xabari namunasi ko'rsatiladi.

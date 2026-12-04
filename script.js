@@ -65,6 +65,11 @@
 
     setupLeadForm();
 
+    // Kompyuterda sinash: demo do'kon lokal 3100-portda
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      document.querySelectorAll('[data-demo]').forEach(function (a) { a.href = 'http://' + location.hostname + ':3100'; });
+    }
+
     // Menyuda hozir ko'rinib turgan bo'lim ajratiladi
     if ('IntersectionObserver' in window) {
       var links = {};

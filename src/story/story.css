@@ -69,3 +69,8 @@
   .samples { display: none; }
   .step .hero-title { font-size: clamp(38px, 4.4vw, 58px); }
 }
+/* Ikkinchi tugma: ochiq rangda */
+.btn-demo { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+.shop-panel .btn-demo { margin-top: 10px; background: var(--bg); box-shadow: none; }
+.step .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 820px) { .step .hero-actions { gap: 8px; } .step .hero-actions .btn { padding-left: 10px; padding-right: 10px; font-size: 15px; } }
