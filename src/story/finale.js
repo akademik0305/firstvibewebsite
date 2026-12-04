@@ -93,14 +93,20 @@ export function createFinale({ world, phone, small, shadow }) {
   world.add(mover);
   const M = { w: 2.72, h: 3.1 };
   const msg = new Group();
-  const msgFace = new Paper(M.w - 0.02, M.h - 0.02, { r: 0.19, scale: 220, transparent: false });
-  msgFace.mesh.position.z = 0.036;
-  msg.add(slab(M.w, M.h, 0.2, 0.06, white(), 0.02), msgFace.mesh);
+  // Ikki holat (yangi, qabul qilingan) oldindan chizilgan: tugma bosilganda faqat almashadi, kadr tutilmaydi
+  const pair = (w, h, r, scale, z, parent) =>
+    [0, 1].map(() => {
+      const f = new Paper(w, h, { r, scale, transparent: false });
+      f.mesh.position.z = z;
+      parent.add(f.mesh);
+      return f;
+    });
+  msg.add(slab(M.w, M.h, 0.2, 0.06, white(), 0.02));
+  const msgFace = pair(M.w - 0.02, M.h - 0.02, 0.19, 220, 0.036, msg);
   const keys = [0, 1].map((i) => {
     const g = new Group();
-    const face = new Paper(M.w / 2 - 0.06, 0.46, { r: 0.13, scale: 200, transparent: false });
-    face.mesh.position.z = 0.041;
-    g.add(slab(M.w / 2 - 0.04, 0.48, 0.14, 0.07, white(), 0.02), face.mesh);
+    const face = pair(M.w / 2 - 0.06, 0.46, 0.13, 200, 0.041, g);
+    g.add(slab(M.w / 2 - 0.04, 0.48, 0.14, 0.07, white(), 0.02));
     g.position.set((i ? 1 : -1) * (M.w / 4 + 0.01), -M.h / 2 - 0.31, 0);
     msg.add(g);
     return { g, face };
@@ -109,7 +115,7 @@ export function createFinale({ world, phone, small, shadow }) {
   msg.add(ring);
 
   function drawMsg(d, done) {
-    msgFace.drawPx((c, w, h) => {
+    msgFace[done].drawPx((c, w, h) => {
       c.fillStyle = '#fff';
       c.fillRect(0, 0, w, h);
       text(c, '🛒 Buyurtma #128', 18, 32, 20, 600);
@@ -128,7 +134,7 @@ export function createFinale({ world, phone, small, shadow }) {
       c.textAlign = 'left';
     });
     (done ? ['📦 Bajarildi', '❌ Bekor qilish'] : ['✅ Qabul qilish', '❌ Bekor qilish']).forEach((s, i) =>
-      keys[i].face.drawPx((c, w, h) => {
+      keys[i].face[done].drawPx((c, w, h) => {
         c.fillStyle = i || done ? '#fff' : '#e3f5ff';
         c.fillRect(0, 0, w, h);
         c.textAlign = 'center';
@@ -136,6 +142,11 @@ export function createFinale({ world, phone, small, shadow }) {
         c.textAlign = 'left';
       }),
     );
+  }
+
+  function setAccepted(done) {
+    accepted = done;
+    for (const f of [msgFace, ...keys.map((k) => k.face)]) f.forEach((x, i) => (x.mesh.visible = i === Number(done)));
   }
 
   // ---------- CRM ----------
@@ -338,7 +349,6 @@ export function createFinale({ world, phone, small, shadow }) {
       data = { ...d };
       drawChat(d);
       drawReq(d);
-      accepted = null;
       col = -1;
       shown = '';
       if (changed) {
@@ -356,8 +366,9 @@ export function createFinale({ world, phone, small, shadow }) {
         reqToy.add(product(k));
       }
       setCol(0);
-      if (changed) drawMsg(d, true); // emoji shrifti oldindan yuklansin: tugma bosilganda kadr tutilmasin
-      drawMsg(d, (accepted = false));
+      drawMsg(d, 0);
+      drawMsg(d, 1);
+      setAccepted(false);
       drawBar(d, sold, false);
     },
     /** toast — do'kondan uchib chiqqan bildirishnoma, pointer — sichqoncha */
@@ -379,7 +390,7 @@ export function createFinale({ world, phone, small, shadow }) {
       toast.visible = grow < 1;
 
       const ok = t > 0.285;
-      if (ok !== accepted) drawMsg(data, (accepted = ok));
+      if (ok !== accepted) setAccepted(ok);
       const press = Math.sin(seg(t, 0.255, 0.315) * Math.PI);
       keys[0].g.position.z = -press * 0.08;
       keys[0].g.scale.setScalar(1 - press * 0.06);
