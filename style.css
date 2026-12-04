@@ -639,6 +639,37 @@ ul { list-style: none; }
   color-scheme: light;
 }
 .field textarea { resize: vertical; line-height: 1.5; }
+/* Tanlov ro'yxati: o'z strelkamiz hamma brauzerda. Chrome va Edge'da ochilgan ro'yxat ham bezaladi (base-select),
+   qolganlarida qurilmaning o'z oynasi ochiladi — iPhone'da barabani qulayroq. */
+.field select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 48px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") right 14px center / 22px no-repeat;
+}
+@supports (appearance: base-select) {
+  .field select, .field select::picker(select) { appearance: base-select; }
+  .field select { display: flex; align-items: center; }
+  .field select::picker-icon { display: none; }
+  .field select::picker(select) {
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid #e2e4dc;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(10, 10, 10, 0.16);
+  }
+  .field option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 12px; cursor: pointer; }
+  .field option:hover, .field option:focus-visible { background: #f1f3ea; outline: none; }
+  .field option:checked { background: #c8f031; font-weight: 600; }
+  .field option::checkmark { order: 1; margin-left: auto; content: "✓"; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .field select::picker(select) { opacity: 0; translate: 0 -6px; transition: opacity 0.15s ease, translate 0.15s ease, display 0.15s allow-discrete, overlay 0.15s allow-discrete; }
+  .field select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { .field select:open::picker(select) { opacity: 0; translate: 0 -6px; } }
+}
 .field input::placeholder { color: #6b7280; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--lime-dark); outline-offset: 1px; border-color: #0a0a0a; }
 .field [aria-invalid="true"] { border-color: #c1121f; }
