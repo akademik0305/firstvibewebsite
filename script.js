@@ -1,6 +1,8 @@
 // Ruscha sahifa /ru/ (i18n/ru.mjs dan yasaladi). Skriptdagi matnlar shu yerda ikki tilda yoziladi.
 var RU = document.documentElement.lang === 'ru';
 function T(uz, ru) { return RU ? ru : uz; }
+// Sinov: shu kompyuter yoki Wi-Fi'dagi telefon (192.168.x.x). Demo va CRM ham o'sha manzildan olinadi, jonli CRM'ga hech narsa ketmaydi
+var LOCAL = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)$/.test(location.hostname);
 
 // ===== Tema (light / dark) =====
 // Tanlangan tema brauzerda saqlanadi. Saqlanmagan bo'lsa — qurilma sozlamasi olinadi.
@@ -73,7 +75,7 @@ function T(uz, ru) { return RU ? ru : uz; }
     document.querySelector('.lang').addEventListener('click', function (e) { e.currentTarget.hash = location.hash; });
 
     // Kompyuterda sinash: demo do'kon lokal 3100-portda
-    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    if (LOCAL) {
       document.querySelectorAll('[data-demo]').forEach(function (a) { a.href = 'http://' + location.hostname + ':3100'; });
     }
 
@@ -105,8 +107,7 @@ function setupLeadForm() {
   var source = readSource();
 
   // Kompyuterda sinash: CRM lokal 4200-portda
-  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var url = local ? 'http://' + location.hostname + ':4200/api/public/leads' : form.action;
+  var url = LOCAL ? 'http://' + location.hostname + ':4200/api/public/leads' : form.action;
 
   // "Do'konim uchun so'rash", narxlar va boshqa havolalar kerakli xizmatni tanlab qo'yadi
   document.querySelectorAll('[data-service]').forEach(function (link) {

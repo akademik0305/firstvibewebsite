@@ -89,6 +89,20 @@ async function start() {
   let p = progress(), last = performance.now(), running = false, raf = 0;
   const began = last;
   const stats = (window.__story = { frames: 0, slow: 0, ms: [] });
+  // ?sinov — telefonda tezlikni ko'rish: hozirgi va eng past kadr/s, ekran o'lchami, videokarta
+  if (new URLSearchParams(location.search).has('sinov')) {
+    const box = document.body.appendChild(document.createElement('div'));
+    box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;padding:6px 10px;border-radius:10px;background:#111317;color:#fff;font:500 13px/1.4 monospace;pointer-events:none;white-space:pre';
+    const gl = scene.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '?').replace(/ANGLE \(|\)$/g, '').slice(0, 38);
+    let low = 999;
+    setInterval(() => {
+      if (!running || stats.ms.length < 60) return;
+      const ms = stats.ms.slice(-60), fps = Math.round(60000 / ms.reduce((a, b) => a + b, 0));
+      low = Math.min(low, fps);
+      box.textContent = `${fps} kadr/s, eng past ${low}\n${innerWidth}x${innerHeight} @${devicePixelRatio}\n${gpu}`;
+    }, 500);
+  }
   function loop(now) {
     raf = running ? requestAnimationFrame(loop) : 0;
     const dt = Math.min(0.1, (now - last) / 1000);
