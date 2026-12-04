@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Serverdagi /usr/local/bin/onecoder-deploy. GitHub kaliti faqat shu buyruqni ishga tushira oladi (authorized_keys: command="...").
+#   tar -cz -C dist . | ssh <server>          yangi nusxani joylash
+#   ssh <server> qaytar                       oldingi nusxaga qaytish
+#   ssh <server> holat                        nusxalar ro'yxati
+# Har joylash alohida papka: releases/<vaqt>. "current" havolasi bir zumda almashadi, yarim yuklangan sayt ko'rinmaydi.
+set -euo pipefail
+umask 022
+
+BASE="${ONECODER_SITE:-/srv/onecoder-site}"
+RELEASES="$BASE/releases"
+KEEP=5
+MAX=$((40 * 1024 * 1024))
+
+exec 9>"$BASE/.lock"
+flock -w 60 9 || { echo "❌ Boshqa joylash ketyapti"; exit 1; }
+
+current() { [[ -L "$BASE/current" ]] && basename "$(readlink "$BASE/current")" || true; }
+switch() {
+  ln -sfn "releases/$1" "$BASE/.next"
+  mv -T "$BASE/.next" "$BASE/current"
+}
+
+case "${SSH_ORIGINAL_COMMAND:-${1:-}}" in
+  "" | joyla) ;;
+  holat)
+    now="$(current)"
+    for r in $(ls -1r "$RELEASES"); do [[ "$r" == "$now" ]] && echo "$r  ← hozirgi" || echo "$r"; done
+    exit 0 ;;
+  qaytar)
+    now="$(current)"
+    prev="$(ls -1r "$RELEASES" | awk -v n="$now" '$0 < n { print; exit }')"
+    [[ -n "$prev" ]] || { echo "❌ Oldingi nusxa yo'q"; exit 1; }
+    switch "$prev"
+    echo "↩️  Qaytarildi: $now → $prev"
+    exit 0 ;;
+  *) echo "❌ Noma'lum buyruq"; exit 1 ;;
+esac
+
+NEW="$(date +%Y%m%d-%H%M%S)"
+[[ ! -e "$RELEASES/$NEW" ]] || { sleep 1; NEW="$(date +%Y%m%d-%H%M%S)"; }
+TMP="$(mktemp -d "$BASE/.upload.XXXXXX")"
+trap 'rm -rf "$TMP"' EXIT
+
+head -c "$((MAX + 1))" > "$TMP/site.tgz"
+[[ "$(stat -c %s "$TMP/site.tgz")" -le $MAX ]] || { echo "❌ Fayl juda katta"; exit 1; }
+[[ -s "$TMP/site.tgz" ]] || { echo "❌ Sayt fayllari kelmadi"; exit 1; }
+# Faqat oddiy fayl va papkalar: havola yoki qurilma bo'lsa, rad etiladi
+# (grep -q emas: u erta chiqib, pipefail bilan tekshiruvni o'tkazib yuboradi)
+tar -tvzf "$TMP/site.tgz" > "$TMP/list" || { echo "❌ Arxiv o'qilmadi"; exit 1; }
+if [[ -n "$(grep -v '^[-d]' "$TMP/list" || true)" ]]; then echo "❌ Arxivda ruxsat etilmagan fayl turi bor"; exit 1; fi
+mkdir "$TMP/site"
+tar -xzf "$TMP/site.tgz" -C "$TMP/site" --no-same-owner --no-same-permissions -m
+
+for f in index.html ru/index.html script.js images/og-uz.png images/og-ru.png; do
+  [[ -s "$TMP/site/$f" ]] || { echo "❌ $f yo'q: joylanmadi, sayt eski holatda"; exit 1; }
+done
+# Sahifalar so'ragan har bir /assets fayli joyida bo'lsin
+while read -r a; do
+  [[ -s "$TMP/site$a" ]] || { echo "❌ $a yo'q: joylanmadi, sayt eski holatda"; exit 1; }
+done < <(grep -ohE '/assets/[A-Za-z0-9._-]+' "$TMP/site/index.html" "$TMP/site/ru/index.html" | sort -u)
+
+# Ochiq turgan sahifa eski /assets faylini so'rashi mumkin: 30 kungacha saqlanadi
+OLD="$(current)"
+if [[ -n "$OLD" && -d "$RELEASES/$OLD/assets" ]]; then
+  find "$RELEASES/$OLD/assets" -type f -mtime -30 -exec cp -pn -t "$TMP/site/assets" {} +
+fi
+
+find "$TMP/site" -type d -exec chmod 755 {} +
+find "$TMP/site" -type f -exec chmod 644 {} +
+mv "$TMP/site" "$RELEASES/$NEW"
+switch "$NEW"
+ls -1r "$RELEASES" | tail -n +$((KEEP + 1)) | while read -r r; do [[ "$r" == "$NEW" ]] || rm -rf "${RELEASES:?}/$r"; done
+echo "✅ Joylandi: $NEW"

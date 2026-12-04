@@ -21,12 +21,12 @@ function russian() {
   };
 }
 
-/** Yig'ilmaydigan fayllar o'z manzilida qoladi: script.js tema uchun sahifadan oldin ishlaydi, og-image havola kartasida */
+/** Yig'ilmaydigan fayllar o'z manzilida qoladi: script.js tema uchun sahifadan oldin ishlaydi, og-* havola kartasida (og-image eskidan ulashilgan havolalar uchun) */
 const plain = () => ({
   name: 'plain-files',
   writeBundle({ dir }) {
     mkdirSync(path.join(dir, 'images'), { recursive: true });
-    for (const f of ['script.js', 'images/og-image.png']) copyFileSync(path.join(root, f), path.join(dir, f));
+    for (const f of ['script.js', 'images/og-uz.png', 'images/og-ru.png', 'images/og-image.png']) copyFileSync(path.join(root, f), path.join(dir, f));
   },
 });
 

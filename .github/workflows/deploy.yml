@@ -1,5 +1,6 @@
-# onecoder.uz — main'ga push bo'lganda serverga avtomatik deploy.
-# Server tomonidagi qadamlar: /usr/local/bin/onecoder-deploy (GitHub kaliti faqat shuni ishga tushira oladi).
+# onecoder.uz: main'ga push bo'lganda sayt yig'iladi va serverga joylanadi. PR'da faqat tekshiruv.
+# Server tomoni: deploy/onecoder-deploy (GitHub kaliti faqat shuni ishga tushira oladi).
+# Oldingi nusxaga qaytish: Actions → Deploy → Run workflow → "qaytar".
 # Kerakli Secrets: DEPLOY_SSH_KEY, DEPLOY_HOST, DEPLOY_KNOWN_HOSTS
 
 name: Deploy
@@ -7,38 +8,59 @@ name: Deploy
 on:
   push:
     branches: [main]
-  workflow_dispatch: # GitHub'da "Run workflow" tugmasi orqali qo'lda ishga tushirish
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      amal:
+        description: Nima qilinsin
+        type: choice
+        options: [joyla, qaytar]
+        default: joyla
 
-# Bir vaqtda faqat bitta deploy; yangi push kelsa, oldingisi tugashini kutadi
+# Bir vaqtda faqat bitta deploy; PR tekshiruvlari bir-birini kutmaydi
 concurrency:
-  group: production
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
   check:
-    name: Tekshiruv
+    name: Yig'ish va tekshiruv
+    if: inputs.amal != 'qaytar'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-
-      - name: Sayt fayllari joyida
-        run: |
-          for f in index.html style.css script.js images/og-image.png; do
-            test -f "$f" || { echo "::error::$f topilmadi"; exit 1; }
-          done
-          echo "Hamma fayl joyida"
-
-      # Loyiha o'sganda shu yerga qo'shiladi: npm ci, lint, testlar, build
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Ruscha tarjimasi yo'q matn bo'lsa, shu yerda to'xtaydi
+      - run: npm run build
+      # Joylash skripti aynan shu fayllar bilan vaqtinchalik papkada sinaladi
+      - run: deploy/test.sh
+      - uses: actions/upload-artifact@v5
+        with:
+          name: sayt
+          path: dist
+          retention-days: 7
 
   deploy:
-    name: Serverga deploy
+    name: Serverga joylash
     needs: check
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (needs.check.result == 'success' || inputs.amal == 'qaytar') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/download-artifact@v6
+        if: inputs.amal != 'qaytar'
+        with:
+          name: sayt
+          path: dist
+
       - name: SSH kalitni tayyorlash
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -49,15 +71,20 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      - name: Deploy
+      - name: Joylash yoki qaytarish
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
+          AMAL: ${{ inputs.amal || 'joyla' }}
         run: |
-          ssh -i ~/.ssh/deploy_key \
-              -o BatchMode=yes \
-              -o StrictHostKeyChecking=yes \
-              -o ConnectTimeout=15 \
-              akademik0305@"$HOST"
+          set -o pipefail
+          run() { ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 akademik0305@"$HOST" "$AMAL"; }
+          if [ "$AMAL" = qaytar ]; then run < /dev/null; else tar -cz -C dist . | run; fi
+
+      - name: Sayt ochilishini tekshirish
+        run: |
+          for p in / /ru/ /script.js; do
+            curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null -w "$p %{http_code}\n" "https://onecoder.uz$p"
+          done
 
       - name: Kalitni o'chirish
         if: always()

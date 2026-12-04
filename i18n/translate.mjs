@@ -24,6 +24,7 @@ export function toRussian(html, missing = new Set()) {
   if (missing.size) throw new Error(`Ruscha tarjimasi yo'q (i18n/ru.mjs):\n${[...missing].map((s) => `  ${JSON.stringify(s)}: '',`).join('\n')}`);
   return out
     .replace('<html lang="uz">', '<html lang="ru">')
+    .replaceAll('images/og-uz.png', 'images/og-ru.png')
     .replace('content="uz_UZ"', 'content="ru_RU"')
     .replace('property="og:url" content="https://onecoder.uz/"', 'property="og:url" content="https://onecoder.uz/ru/"')
     .replace('rel="canonical" href="https://onecoder.uz/"', 'rel="canonical" href="https://onecoder.uz/ru/"')
