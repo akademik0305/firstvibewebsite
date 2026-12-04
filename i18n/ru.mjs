@@ -80,6 +80,21 @@ export const RU = {
   'Telegram botlar': 'Telegram-боты',
   "Buyurtma va navbat qabul qiladigan, mijozga kechayu kunduz javob beradigan botlar. Sayt yoki CRM'ga ulanadi, Click va Payme qo'shiladi.": 'Боты, которые принимают заказы и записи и круглосуточно отвечают клиентам. Подключаются к сайту или CRM, добавляются Click и Payme.',
 
+  // Demolar
+  Demolar: 'Демо',
+  "O'zingiz": 'Попробуйте',
+  "sinab ko'ring": 'сами',
+  "Demo do'kon bosh sahifasi": 'Главная страница демо-магазина',
+  "Onlayn do'kon": 'Онлайн-магазин',
+  "Mahsulot tanlang va buyurtma bering: do'kon egasiga Telegram'da qanday xabar borishini ko'rasiz.": 'Выберите товар и оформите заказ: увидите, какое сообщение получит владелец в Telegram.',
+  "Do'konni ochish": 'Открыть магазин',
+  'Demo CRM bosh sahifasi': 'Главная страница демо-CRM',
+  "Xaridor kartasini bosqichdan bosqichga o'tkazing, yangi buyurtma qo'shing. Ma'lumotlar namuna, hech narsa saqlanmaydi.": 'Переносите карточку покупателя по этапам, добавьте заказ. Данные для примера, ничего не сохраняется. Интерфейс на узбекском.',
+  "CRM'ni ochish": 'Открыть CRM',
+  'Bot bilan suhbat namunasi': 'Пример переписки с ботом',
+  "Bizning botga savol bering: narx va muddatni aytadi, so'rovingizni Azizbekka yetkazadi. Kechasi ham ishlaydi.": 'Задайте вопрос нашему боту: назовёт цену и срок, передаст заявку Азизбеку. Работает и ночью.',
+  'Botga yozish': 'Написать боту',
+
   // Ishlar
   "So'nggi": 'Последние',
   ishlar: 'работы',
