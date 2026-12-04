@@ -74,9 +74,9 @@ var LOCAL = /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)$/.test(location.hostna
     // Til almashganda mijoz turgan bo'limida qoladi
     document.querySelector('.lang').addEventListener('click', function (e) { e.currentTarget.hash = location.hash; });
 
-    // Kompyuterda sinash: demo do'kon lokal 3100-portda
+    // Kompyuterda sinash: demo do'kon lokal 3100-portda, CRM demosi 3200-portda
     if (LOCAL) {
-      document.querySelectorAll('[data-demo]').forEach(function (a) { a.href = 'http://' + location.hostname + ':3100'; });
+      document.querySelectorAll('[data-demo]').forEach(function (a) { a.href = 'http://' + location.hostname + ':' + (a.dataset.demo || 3100); });
     }
 
     // Menyuda hozir ko'rinib turgan bo'lim ajratiladi

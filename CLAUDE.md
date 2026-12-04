@@ -29,7 +29,7 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 - Parol, token yoki API kalitlarni hech qachon faylga yozma.
 
 ## Sahifa tuzilishi
-- Bo'limlar tartibi: `#hero` → `#dokon` → `#xizmatlar` → `#ishlarim` → `#narxlar` → `#tartib` →
+- Bo'limlar tartibi: `#hero` → `#dokon` → `#xizmatlar` → `#sinab` → `#ishlarim` → `#narxlar` → `#tartib` →
   `#haqimizda` → (`#fikrlar` — yashirin) → `#savollar` → `#aloqa`.
 - Narx, muddat, kafolat va savol-javoblar manbasi — botning bilim bazasi (`../myAgent/bilim/`). Ikkalasi bir xil bo'lsin, yangi va'da o'ylab topma.
 - Hikoya 5 sahna: post va do'kon (`scene.js`), buyurtma boti, CRM, mijozning so'rovi (`finale.js`). Matnlari `index.html`dagi `data-step`, vaqti `main.js`dagi `FROM`. Xaridor ismlari va raqami to'qima namuna.
@@ -82,6 +82,10 @@ Umumiy tizim rejasi: `../sotuv-crm/PLAN.md`.
 - Loyihalar, ko'nikmalar va fikrlardagi namunaviy ma'lumotlarni haqiqiy deb ko'rsatma.
 - Commit xabarlari o'zbek tilida.
 - Javoblar o'zbek tilida, qisqa va aniq bo'lsin.
+
+## Demolar (`#sinab`)
+- Uch karta: demo do'kon, demo CRM (`crm-demo.onecoder.uz`, lokalda 3200-port, `../sotuv-crm/deploy/demo.sh`) va haqiqiy bot. Mijoz ishi emas, o'zimizning namuna ekani sarlavhada ko'rinsin.
+- Rasmlari `images/demo-*.webp`, 800×450. Bot rasmidagi suhbat namuna: narx va muddat bilim bazasidagidek bo'lsin.
 
 ## Demo do'kon
 - "OneCoder Market": to'qima 24 mahsulot, rasmlari hikoyadagi 3D buyumlardan chizilgan (`tools/demo`). Saytdagi `data-demo` havolalar `https://demo.onecoder.uz` ga, lokalda 3100-portga boradi.
