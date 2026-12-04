@@ -85,6 +85,18 @@
 
     setupLeadForm();
 
+    // Menyuda hozir ko'rinib turgan bo'lim ajratiladi
+    if ('IntersectionObserver' in window) {
+      var links = {};
+      document.querySelectorAll('#nav-links a:not(.btn)').forEach(function (a) { links[a.hash.slice(1)] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (links[e.target.id]) links[e.target.id].classList.toggle('active', e.isIntersecting);
+        });
+      }, { rootMargin: '-45% 0px -54% 0px' }); // ekran o'rtasidagi tor chiziq: bir vaqtda bitta bo'lim
+      document.querySelectorAll('main > section[id]').forEach(function (s) { spy.observe(s); });
+    }
+
     // Footerdagi yilni avtomatik yangilash
     document.getElementById('year').textContent = new Date().getFullYear();
   });
